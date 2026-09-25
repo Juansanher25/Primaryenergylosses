@@ -276,6 +276,9 @@
             padding: 8px; margin: 8px 0 4px;
         }
         .figure svg { width: 100%; height: auto; display: block; }
+        .figure .moody-link { display: block; max-width: 960px; margin: 0 auto; border-radius: 8px; }
+        .figure .moody-link:focus-visible { outline: 3px solid var(--primary); outline-offset: 3px; }
+        .figure img.moody-image { display: block; width: 100%; height: auto; border-radius: 8px; }
         figcaption { color: var(--text-muted); font-size: 0.9rem; line-height: 1.5; padding: 8px 6px 2px; }
 
         .table-wrap { overflow-x: auto; margin: 8px 0 4px; }
@@ -758,6 +761,14 @@
 
                 <div class="card mt">
                     <h3>Cómo leer el diagrama</h3>
+                    <p class="muted">En el diagrama, ubique Re en el eje horizontal y, para flujo turbulento, ε/D en la escala de la derecha; la intersección indica el factor de Darcy. Entre Re = 2000 y 4000 no lea un f de diseño.</p>
+                    <figure class="figure">
+                        <a class="moody-link" href="./Diagrama_de_Moody.svg.webp" target="_blank" rel="noopener" aria-label="Abrir el diagrama de Moody en tamaño completo">
+                            <img class="moody-image" src="./Diagrama_de_Moody.svg.webp" width="960" height="676" decoding="async" alt="Diagrama de Moody: factor de fricción de Darcy frente a Reynolds; recta laminar, zona de transición y curvas turbulentas para distintas rugosidades relativas ε/D.">
+                        </a>
+                        <figcaption>Diagrama de Moody incluido en este repositorio. Haga clic para verlo a tamaño completo. <a href="https://github.com/Juansanher25/Primaryenergylosses/blob/main/Diagrama_de_Moody.svg.webp?raw=true" target="_blank" rel="noopener noreferrer">Ver también el archivo en GitHub</a>. La imagen debe estar en la misma carpeta que index.html.</figcaption>
+                    </figure>
+                    <h4>Esquema calculado para practicar la lectura</h4>
                     <figure class="figure">
                         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 500" role="img" aria-labelledby="moodyTitle moodyDesc">
 <title id="moodyTitle">Esquema del diagrama de Moody</title>
@@ -1536,5 +1547,5 @@ f = (-1.8*math.log10((rel/3.7)**1.11 + 6.9/Re))**(-2)</p>
             }
         });
     </script>
-<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a404a9d8da9f8c70',t:'MTc5MDI4MzA0Nw=='};var a=document.createElement('script');a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a404a9d8da9f8c70',t:'MTc5MDI4MzA0Nw=='};var a=document.createElement('script');a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script><script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a40cd360fb3eb4fc',t:'MTc5MDM2ODYzNQ=='};var a=document.createElement('script');a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
 </html>
