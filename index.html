@@ -3,10 +3,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Pérdidas Primarias de Energía - Mecánica de Fluidos</title>
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    <style>
+    <title>Pérdidas primarias de energía — Mecánica de fluidos</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <script type="text/javascript" src="https://gc.kes.v2.scr.kaspersky-labs.com/7EA5E9BB-55E1-4C31-9C21-4943DDFED2E4/main.js?attr=7c4LONFv4PEUrlBQgDGMoyfYEZPQzZyq4ziapoJaO8vX3XEFbeqcy753CQke22aLiyEVnYWp3Lj7tloC0PvAEMXCmBYzwo7z_ya_rcUAsQP81cv8Q1Jq1HKn39cesp27Wm6v4BTI0p_JcYuJX0B6VhFLSCQTiBArj1pSFXKt9F00834mhGnPyzHSHsS6eZFS4CdrFvexJZ-eGrLIm2FmUQ" charset="UTF-8"></script><style>
         :root {
             --primary: #0284c7;
             --primary-light: #38bdf8;
@@ -16,781 +17,1524 @@
             --surface: #ffffff;
             --text-main: #0f172a;
             --text-muted: #475569;
-            --sidebar-width: 300px;
-            --gradient-text: linear-gradient(90deg, #0284c7, #0ea5e9);
+            --line: #e2e8f0;
+            --sidebar-width: 292px;
+            --warn: #b45309;
+            --warn-bg: #fffbeb;
+            --ok: #047857;
+            --ok-bg: #ecfdf5;
+            --danger: #be123c;
+            --danger-bg: #fff1f2;
+            --info-bg: #f0f9ff;
         }
 
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
 
         body {
-            font-family: 'Plus Jakarta Sans', sans-serif;
-            background-color: var(--bg-color);
+            font-family: "Plus Jakarta Sans", "Segoe UI", "Helvetica Neue", sans-serif;
+            background: var(--bg-color);
             color: var(--text-main);
-            overflow: hidden; /* Evita el scroll del body entero */
+            overflow: hidden;
             display: flex;
             height: 100vh;
         }
 
-        h1, h2, h3, h4 {
-            font-family: 'Outfit', sans-serif;
-        }
+        h1, h2, h3, h4 { font-family: Outfit, "Segoe UI", sans-serif; letter-spacing: -0.02em; }
+        button, input, select { font-family: inherit; }
+        em { font-style: italic; }
 
-        /* --- MENU LATERAL (SIDEBAR) --- */
         #sidebar {
             width: var(--sidebar-width);
             background: #0f172a;
             color: white;
             height: 100vh;
             position: fixed;
-            left: 0;
-            top: 0;
+            left: 0; top: 0;
             z-index: 100;
             transition: transform 0.3s ease;
             display: flex;
             flex-direction: column;
-            box-shadow: 5px 0 15px rgba(0,0,0,0.1);
+            box-shadow: 5px 0 24px rgba(15, 23, 42, 0.18);
         }
-
-        #sidebar.hidden {
-            transform: translateX(-100%);
-        }
+        #sidebar.hidden { transform: translateX(-100%); }
 
         .sidebar-header {
-            padding: 30px 20px;
+            padding: 26px 18px;
             background: #1e293b;
             border-bottom: 1px solid #334155;
             display: flex;
             justify-content: space-between;
             align-items: center;
+            gap: 12px;
         }
+        .sidebar-header h2 { font-size: 1.15rem; color: var(--primary-light); font-weight: 700; }
+        .sidebar-header p { color: #94a3b8; font-size: 0.78rem; margin-top: 2px; }
 
-        .sidebar-header h2 {
-            font-size: 1.2rem;
-            color: var(--primary-light);
-            font-weight: 700;
-        }
-
-        .close-btn {
-            background: none;
-            border: none;
-            color: white;
-            font-size: 1.5rem;
+        .close-btn, .menu-toggle, .btn-next, .btn-prev, .btn-ghost, .copy-btn, .nav-btn {
             cursor: pointer;
-            transition: color 0.2s;
         }
-
-        .close-btn:hover {
-            color: var(--primary-light);
+        .close-btn {
+            background: none; border: none; color: white;
+            width: 36px; height: 36px; border-radius: 8px;
+            display: grid; place-items: center;
         }
+        .close-btn:hover, .nav-btn:hover { background: rgba(56, 189, 248, 0.12); color: var(--primary-light); }
 
-        .nav-links {
-            list-style: none;
-            padding: 20px 0;
-            overflow-y: auto;
-            flex-grow: 1;
+        .nav-links { list-style: none; padding: 14px 0 24px; overflow-y: auto; flex: 1; }
+        .nav-links li { padding: 2px 12px; }
+        .nav-btn {
+            width: 100%;
+            display: flex; align-items: center; gap: 12px;
+            color: #cbd5e1; text-align: left;
+            background: transparent; border: none;
+            padding: 11px 12px; border-radius: 8px;
+            font-weight: 600; font-size: 0.94rem;
         }
+        .nav-btn.active { background: rgba(56, 189, 248, 0.14); color: var(--primary-light); }
+        .ico { width: 18px; height: 18px; flex: 0 0 18px; }
 
-        .nav-links li {
-            padding: 5px 20px;
-        }
-
-        .nav-links a {
-            display: flex;
-            align-items: center;
-            gap: 15px;
-            color: #cbd5e1;
-            text-decoration: none;
-            padding: 12px 15px;
-            border-radius: 8px;
-            transition: all 0.2s;
-            font-weight: 500;
-        }
-
-        .nav-links a:hover, .nav-links a.active {
-            background: rgba(56, 189, 248, 0.1);
-            color: var(--primary-light);
-        }
-
-        .nav-links i {
-            width: 20px;
-            text-align: center;
-        }
-
-        /* --- CONTENIDO PRINCIPAL --- */
         #main-content {
-            flex-grow: 1;
+            flex: 1;
             height: 100vh;
             margin-left: var(--sidebar-width);
             transition: margin-left 0.3s ease;
             position: relative;
-            background: radial-gradient(circle at top right, #f8fafc, #e2e8f0);
+            background: radial-gradient(circle at top right, #f8fafc, #e2e8f0 55%);
             overflow: hidden;
         }
-
-        #main-content.expanded {
-            margin-left: 0;
-        }
+        #main-content.expanded { margin-left: 0; }
 
         .top-bar {
-            position: absolute;
-            top: 20px;
-            left: 20px;
-            z-index: 50;
+            position: absolute; top: 16px; left: 16px; z-index: 50;
+            display: flex; align-items: center; gap: 10px;
         }
-
-        .menu-toggle {
+        .menu-toggle, .step-label {
             background: var(--surface);
             border: 1px solid #cbd5e1;
             color: var(--text-main);
-            width: 45px;
-            height: 45px;
-            border-radius: 10px;
-            font-size: 1.2rem;
-            cursor: pointer;
-            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
-            transition: all 0.2s;
-            display: flex;
-            align-items: center;
-            justify-content: center;
+            box-shadow: 0 4px 10px rgba(15, 23, 42, 0.06);
+        }
+        .menu-toggle {
+            width: 44px; height: 44px; border-radius: 10px;
+            display: grid; place-items: center;
+        }
+        .menu-toggle:hover { background: var(--primary); color: white; border-color: var(--primary); }
+        .step-label {
+            height: 44px; border-radius: 999px;
+            display: flex; align-items: center;
+            padding: 0 14px; font-weight: 700; font-size: 0.85rem; color: var(--text-muted);
         }
 
-        .menu-toggle:hover {
-            background: var(--primary-light);
-            color: white;
-            border-color: var(--primary-light);
-        }
-
-        /* --- SECCIONES (PANTALLAS) --- */
         .section-container {
-            display: none; /* Ocultas por defecto */
-            height: 100%;
-            width: 100%;
-            padding: 40px 60px 100px 60px; /* Espacio inferior para el botón Siguiente */
+            display: none;
+            height: 100%; width: 100%;
+            padding: 76px 48px 108px 56px;
             overflow-y: auto;
-            flex-direction: column;
-            animation: fadeIn 0.4s ease forwards;
+            animation: fadeIn 0.35s ease;
         }
-
-        .section-container.active {
-            display: flex;
-        }
-
+        .section-container.active { display: block; }
         @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(15px); }
+            from { opacity: 0; transform: translateY(10px); }
             to { opacity: 1; transform: translateY(0); }
         }
+        .section-content { max-width: 1080px; margin: 0 auto; width: 100%; }
 
-        .section-content {
-            max-width: 1100px;
-            margin: 0 auto;
-            width: 100%;
-            flex-grow: 1;
-        }
-
-        /* --- ELEMENTOS DE UI --- */
         .page-title {
-            font-size: 3rem;
-            font-weight: 800;
-            margin-bottom: 30px;
-            background: var(--gradient-text);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            text-align: center;
-            margin-top: 20px;
+            font-size: clamp(2.1rem, 4vw, 3.4rem);
+            font-weight: 800; line-height: 1.05;
+            margin: 8px 0 18px;
+            color: #0369a1;
         }
-
+        @supports ((-webkit-background-clip: text) or (background-clip: text)) {
+            .page-title {
+                background: linear-gradient(90deg, #0369a1, #0ea5e9);
+                -webkit-background-clip: text; background-clip: text;
+                -webkit-text-fill-color: transparent; color: transparent;
+            }
+        }
         .page-subtitle {
-            font-size: 2rem;
-            font-weight: 700;
-            color: var(--text-main);
-            margin-bottom: 25px;
+            font-size: clamp(1.45rem, 2vw, 1.85rem);
+            font-weight: 750; color: var(--text-main);
+            margin-bottom: 22px;
             border-bottom: 3px solid var(--primary);
-            padding-bottom: 10px;
+            padding-bottom: 8px;
             display: inline-block;
         }
+        h3 { font-size: 1.18rem; margin-bottom: 10px; }
+        h4 { font-size: 1.02rem; margin: 16px 0 8px; }
+        p { margin-bottom: 12px; font-size: 1.02rem; line-height: 1.65; }
+        .muted { color: var(--text-muted); font-size: 0.95rem; }
+        strong { font-weight: 700; }
 
         .grid-2 {
             display: grid;
             grid-template-columns: 1fr 1fr;
-            gap: 40px;
-            align-items: flex-start;
+            gap: 22px;
+            align-items: start;
         }
+        .stack { display: flex; flex-direction: column; gap: 22px; }
 
         .card {
             background: var(--surface);
-            padding: 30px;
+            padding: 24px;
             border-radius: 16px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
-            border: 1px solid rgba(0,0,0,0.05);
+            box-shadow: 0 10px 28px rgba(15, 23, 42, 0.05);
+            border: 1px solid rgba(15, 23, 42, 0.05);
+        }
+        .card + .card { margin-top: 0; }
+        .mt { margin-top: 22px; }
+
+        .pills { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-bottom: 28px; }
+        .pill {
+            background: var(--info-bg); color: var(--primary-dark);
+            border: 1px solid #bae6fd; border-radius: 999px;
+            padding: 6px 12px; font-size: 0.85rem; font-weight: 700;
         }
 
-        p { margin-bottom: 15px; font-size: 1.1rem; line-height: 1.7; }
-        
+        .callout {
+            border-radius: 12px;
+            padding: 14px 16px;
+            margin: 14px 0;
+            border: 1px solid transparent;
+            font-size: 0.98rem;
+            line-height: 1.55;
+        }
+        .callout p:last-child { margin-bottom: 0; }
+        .callout strong { display: block; margin-bottom: 4px; }
+        .info { background: var(--info-bg); border-color: #bae6fd; }
+        .warn { background: var(--warn-bg); border-color: #fcd34d; }
+        .danger { background: var(--danger-bg); border-color: #fecdd3; }
+        .ok { background: var(--ok-bg); border-color: #a7f3d0; }
+
         .formula-box {
-            background: #f8fafc;
-            padding: 20px;
-            border-radius: 12px;
-            border: 2px solid #e2e8f0;
-            text-align: center;
-            margin: 20px 0;
-            font-size: 1.4rem;
-            overflow-x: auto;
-            box-shadow: inset 0 2px 4px rgba(0,0,0,0.02);
-        }
-
-        .image-placeholder {
-            background: #e2e8f0;
-            border-radius: 12px;
-            width: 100%;
-            min-height: 250px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: #64748b;
-            font-weight: 600;
-            text-align: center;
-            padding: 20px;
-            border: 2px dashed #cbd5e1;
-            margin: 20px 0;
-        }
-
-        .hw-table {
-            width: 100%;
-            border-collapse: collapse;
-            margin: 20px 0;
-            background: white;
-            border-radius: 10px;
-            overflow: hidden;
-            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
-        }
-
-        .hw-table th, .hw-table td {
-            padding: 12px 15px;
-            text-align: left;
-            border-bottom: 1px solid #e2e8f0;
-        }
-
-        .hw-table th {
-            background: var(--primary);
-            color: white;
-            font-weight: 600;
-        }
-
-        .hw-table tr:hover { background: #f8fafc; }
-
-        ul.styled-list {
-            list-style: none;
-        }
-        ul.styled-list li {
             position: relative;
-            padding-left: 35px;
-            margin-bottom: 15px;
-            font-size: 1.1rem;
+            background: #f8fafc;
+            border: 1px solid var(--line);
+            border-radius: 12px;
+            padding: 16px 46px 16px 16px;
+            margin: 12px 0;
+            overflow-x: auto;
         }
-        /* CORRECCIÓN: Aplicar posición absoluta SÓLO a los íconos de la viñeta, NO a los textos en cursiva (em/i) dentro de la lista */
-        ul.styled-list li > i.fa-solid,
-        ul.styled-list li > i.fa-brands,
-        ul.styled-list li > i.fa-video {
-            position: absolute;
-            left: 0;
-            top: 4px;
-            color: var(--primary);
-            font-size: 1.2rem;
+        .formula-box.hero {
+            background: #f0f9ff;
+            border-color: #7dd3fc;
+            padding: 20px 50px 18px 18px;
         }
+        .eq-num {
+            position: absolute; right: 12px; top: 8px;
+            color: #94a3b8; font-size: 0.8rem; font-weight: 700;
+            font-family: "Segoe UI", sans-serif;
+        }
+        .eq {
+            display: flex; flex-wrap: wrap; justify-content: center; align-items: center;
+            gap: 0.35rem 0.5rem;
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: 1.28rem; line-height: 1.3; color: #0f172a;
+        }
+        .formula-box.hero .eq, .eq-line {
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: clamp(1.05rem, 2vw, 1.38rem);
+            text-align: center; line-height: 1.65;
+        }
+        .frac {
+            display: inline-flex; flex-direction: column; align-items: center;
+            line-height: 1.15; margin: 0 0.05rem;
+        }
+        .frac .n { border-bottom: 1.5px solid #0f172a; padding: 0 0.35rem 0.06rem; }
+        .frac .d { padding: 0.06rem 0.35rem 0; }
+        sub, sup { font-size: 0.7em; }
 
-        /* --- BOTÓN SIGUIENTE --- */
+        .codebox {
+            background: #0f172a; color: #e2e8f0;
+            border-radius: 12px; padding: 14px 16px 12px;
+            margin: 10px 0 14px; position: relative;
+            overflow-x: auto;
+        }
+        .codebox.has-copy { padding-right: 92px; }
+        .codebox p, .codebox code {
+            font-family: "Cascadia Code", "SFMono-Regular", Consolas, monospace;
+            font-size: 0.86rem; line-height: 1.55; color: #e2e8f0;
+        }
+        .codebox .tag {
+            display: inline-block; color: #7dd3fc; font-weight: 700;
+            font-size: 0.72rem; letter-spacing: 0.04em; text-transform: uppercase;
+            margin-bottom: 2px;
+        }
+        .copy-btn {
+            position: absolute; top: 10px; right: 10px;
+            background: #1e293b; color: #e2e8f0; border: 1px solid #334155;
+            border-radius: 8px; padding: 5px 10px; font-size: 0.78rem; font-weight: 700;
+        }
+        .copy-btn:hover { background: #334155; }
+
+        .defs { display: grid; grid-template-columns: auto 1fr; gap: 6px 12px; margin-top: 8px; }
+        .defs dt { font-weight: 700; color: var(--primary-dark); }
+        .defs dd { color: var(--text-main); }
+
+        .figure {
+            background: white; border: 1px solid var(--line); border-radius: 12px;
+            padding: 8px; margin: 8px 0 4px;
+        }
+        .figure svg { width: 100%; height: auto; display: block; }
+        figcaption { color: var(--text-muted); font-size: 0.9rem; line-height: 1.5; padding: 8px 6px 2px; }
+
+        .table-wrap { overflow-x: auto; margin: 8px 0 4px; }
+        table { width: 100%; border-collapse: collapse; background: white; font-size: 0.95rem; }
+        th, td { padding: 10px 12px; text-align: left; border-bottom: 1px solid var(--line); vertical-align: top; }
+        th { background: var(--primary); color: white; font-weight: 700; }
+        tr:last-child td { border-bottom: none; }
+        tbody tr:hover { background: #f8fafc; }
+        .num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+        caption { text-align: left; font-size: 0.85rem; color: var(--text-muted); caption-side: bottom; padding-top: 8px; }
+
+        ol.steps { list-style: none; margin: 8px 0 4px; }
+        ol.steps li {
+            position: relative; padding-left: 44px; margin-bottom: 12px;
+            min-height: 32px; line-height: 1.5;
+        }
+        ol.steps li::before {
+            content: counter(step);
+            counter-increment: step;
+            position: absolute; left: 0; top: 0;
+            width: 30px; height: 30px; border-radius: 50%;
+            background: #e0f2fe; color: var(--primary-dark);
+            font-weight: 800; text-align: center; line-height: 30px; font-size: 0.9rem;
+        }
+        ol.steps { counter-reset: step; }
+
+        .route { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 8px; }
+        .route article {
+            border-radius: 12px; padding: 14px; border: 1px solid var(--line); background: #f8fafc;
+        }
+        .route h4 { margin-top: 0; }
+        .route .lam { border-top: 4px solid #7c3aed; }
+        .route .tr { border-top: 4px solid #d97706; }
+        .route .tu { border-top: 4px solid var(--primary); }
+
+        .cmp { display: flex; flex-direction: column; gap: 8px; margin-top: 8px; }
+        .cmp-row { display: grid; grid-template-columns: 130px 1fr 72px; gap: 10px; align-items: center; font-size: 0.92rem; }
+        .track { background: #e2e8f0; border-radius: 999px; height: 12px; overflow: hidden; }
+        .fill { height: 100%; background: var(--primary); border-radius: 999px; }
+        .fill.hw { background: #b45309; }
+        .fill.ref { background: #0f172a; }
+
+        .calc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 14px; }
+        .field { display: flex; flex-direction: column; gap: 6px; }
+        .field.wide { grid-column: 1 / -1; }
+        .field label { font-size: 0.86rem; font-weight: 700; color: #334155; }
+        .field input, .field select {
+            border: 1px solid #cbd5e1; border-radius: 10px; padding: 10px 12px;
+            font-size: 1rem; color: var(--text-main); background: white;
+        }
+        .field input:focus, .field select:focus {
+            outline: 2px solid #7dd3fc; border-color: var(--primary);
+        }
+        .mode {
+            display: flex; gap: 14px; flex-wrap: wrap;
+            background: #f8fafc; border-radius: 10px; padding: 10px 12px;
+        }
+        .mode label { font-weight: 650; font-size: 0.92rem; display: flex; gap: 6px; align-items: center; }
+        .calc-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+        .btn-ghost {
+            background: white; color: var(--primary-dark);
+            border: 1px solid #bae6fd; border-radius: 999px;
+            padding: 10px 14px; font-weight: 700;
+        }
+        .btn-ghost:hover { background: var(--info-bg); }
+        .calc-out { margin-top: 16px; }
+        .result-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 12px 0; }
+        .stat {
+            background: #f8fafc; border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px;
+        }
+        .stat span { display: block; color: var(--text-muted); font-size: 0.78rem; font-weight: 700; }
+        .stat b { font-size: 1.05rem; font-variant-numeric: tabular-nums; }
+        .badge {
+            display: inline-block; border-radius: 999px; padding: 4px 10px;
+            font-size: 0.8rem; font-weight: 800; letter-spacing: 0.02em;
+        }
+        .badge.laminar { background: #ede9fe; color: #6d28d9; }
+        .badge.transicion { background: #fef3c7; color: #92400e; }
+        .badge.turbulento { background: #e0f2fe; color: #0369a1; }
+
         .bottom-nav {
-            position: fixed;
-            bottom: 0;
-            left: var(--sidebar-width);
-            right: 0;
-            background: rgba(255, 255, 255, 0.9);
+            position: fixed; bottom: 0; left: var(--sidebar-width); right: 0;
+            background: rgba(255, 255, 255, 0.92);
             backdrop-filter: blur(10px);
-            padding: 20px 60px;
-            display: flex;
-            justify-content: flex-end;
-            border-top: 1px solid #e2e8f0;
+            padding: 14px 48px;
+            display: flex; justify-content: space-between; align-items: center; gap: 12px;
+            border-top: 1px solid var(--line); z-index: 40;
             transition: left 0.3s ease;
-            z-index: 40;
         }
         #main-content.expanded .bottom-nav { left: 0; }
-
+        .btn-next, .btn-prev {
+            border-radius: 999px; padding: 12px 22px; font-size: 1rem; font-weight: 700;
+            display: inline-flex; align-items: center; gap: 8px;
+        }
         .btn-next {
-            background: var(--primary);
-            color: white;
-            border: none;
-            padding: 12px 30px;
-            font-size: 1.1rem;
-            font-weight: 700;
-            border-radius: 50px;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            box-shadow: 0 4px 15px rgba(2, 132, 199, 0.3);
-            transition: all 0.2s;
-            font-family: inherit;
+            background: var(--primary); color: white; border: none;
+            box-shadow: 0 4px 14px rgba(2, 132, 199, 0.28);
         }
-        .btn-next:hover {
-            transform: translateY(-2px);
-            background: var(--primary-dark);
-            box-shadow: 0 6px 20px rgba(2, 132, 199, 0.4);
-        }
+        .btn-next:hover { background: var(--primary-dark); }
+        .btn-prev { background: white; color: var(--text-main); border: 1px solid #cbd5e1; }
+        .btn-prev:hover { border-color: var(--primary); color: var(--primary-dark); }
 
-        .youtube-btn {
-            display: inline-flex;
-            align-items: center;
-            gap: 12px;
-            background: #ff0000;
-            color: white !important;
-            padding: 15px 30px;
-            border-radius: 50px;
-            font-size: 1.2rem;
-            font-weight: 700;
-            text-decoration: none;
-            box-shadow: 0 10px 20px rgba(255, 0, 0, 0.3);
-            transition: all 0.3s;
-            margin-top: 20px;
+        .yt {
+            display: inline-flex; align-items: center; gap: 10px;
+            background: #dc2626; color: white; text-decoration: none;
+            padding: 14px 22px; border-radius: 999px; font-weight: 800;
+            box-shadow: 0 8px 18px rgba(220, 38, 38, 0.25);
         }
-        .youtube-btn:hover { transform: scale(1.05); }
+        .yt:hover { background: #b91c1c; }
+        .biblio { text-align: left; }
+        .biblio li { margin: 0 0 12px 18px; line-height: 1.5; }
 
-        /* --- RESPONSIVIDAD --- */
+        .hint { font-size: 0.92rem; color: var(--text-muted); margin-top: 8px; }
+        .stack-labs { display: flex; flex-direction: column; gap: 16px; }
+        .lab-table { width: 100%; border-collapse: collapse; font-size: 0.92rem; margin: 10px 0 12px; background: #f8fafc; }
+        .lab-table th, .lab-table td { padding: 7px 10px; border-bottom: 1px solid #e2e8f0; text-align: left; vertical-align: top; }
+        .lab-table th { background: #e0f2fe; color: #0369a1; font-size: 0.78rem; letter-spacing: 0.03em; text-transform: uppercase; }
+        .ask { margin: 0 0 12px 18px; }
+        .ask li { margin-bottom: 6px; }
+        a.sim-link {
+            display: inline-flex; align-items: center; gap: 8px;
+            background: var(--primary); color: white; text-decoration: none;
+            border-radius: 999px; padding: 9px 14px; font-weight: 700; font-size: 0.92rem;
+        }
+        a.sim-link:hover { background: var(--primary-dark); }
+        .lab-top { display: flex; justify-content: space-between; gap: 16px; align-items: flex-end; flex-wrap: wrap; }
+        .lab-top .page-subtitle { margin: 0; }
+        .ex { border-left: 5px solid var(--primary); }
+        .ex.alt { border-left-color: #7c3aed; }
+        .ex.dark { border-left-color: #0f172a; }
+        .ex.amber { border-left-color: #d97706; }
+
         @media (max-width: 992px) {
             #sidebar { transform: translateX(-100%); }
-            #main-content { margin-left: 0; }
-            #main-content .bottom-nav { left: 0; }
             #sidebar.mobile-open { transform: translateX(0); }
-            .grid-2 { grid-template-columns: 1fr; }
-            .section-container { padding: 80px 20px 100px 20px; }
-            .bottom-nav { padding: 15px 20px; }
+            #main-content, #main-content .bottom-nav { margin-left: 0; left: 0; }
+            .grid-2, .route, .calc-grid, .result-grid { grid-template-columns: 1fr; }
+            .section-container { padding: 76px 16px 108px; }
+            .bottom-nav { padding: 12px 16px; }
+            .cmp-row { grid-template-columns: 108px 1fr 64px; }
+            .btn-next, .btn-prev { padding: 10px 14px; font-size: 0.92rem; }
+        }
+        @media print {
+            #sidebar, .bottom-nav, .top-bar, .calc-actions, .copy-btn { display: none !important; }
+            body, #main-content { overflow: visible !important; height: auto !important; display: block !important; margin: 0 !important; }
+            .section-container { display: block !important; height: auto !important; overflow: visible !important; page-break-after: always; padding: 12px !important; }
         }
     </style>
 </head>
 <body>
-
-    <!-- MENÚ LATERAL -->
-    <nav id="sidebar">
+    <nav id="sidebar" aria-label="Secciones del capítulo">
         <div class="sidebar-header">
-            <h2>Capítulo 9</h2>
-            <button class="close-btn" onclick="toggleMenu()" title="Cerrar Menú"><i class="fa-solid fa-xmark"></i></button>
+            <div>
+                <h2>Capítulo 9</h2>
+                <p>Pérdidas primarias</p>
+            </div>
+            <button class="close-btn" type="button" onclick="toggleMenu()" title="Cerrar menú" aria-label="Cerrar menú">
+                <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6L6 18"/></svg>
+            </button>
         </div>
         <ul class="nav-links">
-            <li><a href="#" onclick="goTo('portada')" class="active" id="link-portada"><i class="fa-solid fa-house"></i> Portada</a></li>
-            <li><a href="#" onclick="goTo('intro')" id="link-intro"><i class="fa-solid fa-book-open"></i> Introducción</a></li>
-            <li><a href="#" onclick="goTo('laminar')" id="link-laminar"><i class="fa-solid fa-water"></i> Régimen Laminar</a></li>
-            <li><a href="#" onclick="goTo('turbulento')" id="link-turbulento"><i class="fa-solid fa-water-ladder"></i> Régimen Turbulento</a></li>
-            <li><a href="#" onclick="goTo('hazen')" id="link-hazen"><i class="fa-solid fa-faucet-drip"></i> Metodología Hazen-Williams</a></li>
-            <li><a href="#" onclick="goTo('ejemplo1')" id="link-ejemplo1"><i class="fa-solid fa-calculator"></i> Ejemplo: Darcy</a></li>
-            <li><a href="#" onclick="goTo('ejemplo2')" id="link-ejemplo2"><i class="fa-solid fa-square-root-variable"></i> Ejemplo: Hazen-W</a></li>
-            <li><a href="#" onclick="goTo('ejercicios')" id="link-ejercicios"><i class="fa-solid fa-pen-ruler"></i> Ejercicios Propuestos</a></li>
-            <li><a href="#" onclick="goTo('biblio')" id="link-biblio"><i class="fa-solid fa-clapperboard"></i> Bibliografía y Videos</a></li>
+            <li><button class="nav-btn active" id="link-portada" type="button" onclick="goTo('portada')"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 10.5 12 4l8 6.5V20a1 1 0 0 1-1 1h-5v-6H10v6H5a1 1 0 0 1-1-1z"/></svg>Portada</button></li>
+            <li><button class="nav-btn" id="link-intro" type="button" onclick="goTo('intro')"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 5.5A2.5 2.5 0 0 1 7.5 3H20v16H7.5A2.5 2.5 0 0 0 5 21.5z"/><path d="M5 5.5A2.5 2.5 0 0 1 7.5 8H20"/></svg>Introducción</button></li>
+            <li><button class="nav-btn" id="link-laminar" type="button" onclick="goTo('laminar')"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7c2 0 2 3 4 3s2-3 4-3 2 3 4 3 2-3 4-3"/><path d="M4 14c2 0 2 3 4 3s2-3 4-3 2 3 4 3 2-3 4-3"/></svg>Régimen laminar</button></li>
+            <li><button class="nav-btn" id="link-turbulento" type="button" onclick="goTo('turbulento')"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8c3 0 3-3 6-3s3 4 6 4 3-3 6-3"/><path d="M3 16c3 0 3-3 6-3s3 4 6 4 3-3 6-3"/></svg>Régimen turbulento</button></li>
+            <li><button class="nav-btn" id="link-haaland" type="button" onclick="goTo('haaland')"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 19V5M5 19h4M9 19c4-1 6-4 6-8 0-3-1-5-4-6"/><path d="M15 8h5M17.5 5.5v5"/></svg>Ecuación de Haaland</button></li>
+            <li><button class="nav-btn" id="link-hazen" type="button" onclick="goTo('hazen')"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 3v6a4 4 0 0 0 8 0V3"/><path d="M12 13v8"/><path d="M8 21h8"/></svg>Hazen-Williams</button></li>
+            <li><button class="nav-btn" id="link-ejemplo1" type="button" onclick="goTo('ejemplo1')"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 11h8M8 15h4"/></svg>Ejemplo: crudo</button></li>
+            <li><button class="nav-btn" id="link-ejemplo2" type="button" onclick="goTo('ejemplo2')"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19V5M4 19h16"/><path d="M7 15l4-5 3 3 5-7"/></svg>Ejemplo: agua</button></li>
+            <li><button class="nav-btn" id="link-ejercicios" type="button" onclick="goTo('ejercicios')"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 4h9a2 2 0 0 1 2 2v14l-3-2-3 2-3-2-3 2V6a2 2 0 0 1 2-2z"/><path d="M9 9h6M9 13h4"/></svg>Prácticas del simulador</button></li>
+            <li><button class="nav-btn" id="link-biblio" type="button" onclick="goTo('biblio')"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h12v14H4z"/><path d="M16 8h4v12H8"/><path d="M8 10h6"/></svg>Bibliografía</button></li>
         </ul>
     </nav>
 
-    <!-- CONTENIDO PRINCIPAL -->
     <main id="main-content">
-        <!-- Botón para abrir menú -->
         <div class="top-bar">
-            <button class="menu-toggle" onclick="toggleMenu()" title="Abrir Menú">
-                <i class="fa-solid fa-bars"></i>
+            <button class="menu-toggle" type="button" onclick="toggleMenu()" title="Abrir menú" aria-label="Abrir menú">
+                <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
             </button>
+            <span class="step-label" id="step-label">1 / 10</span>
         </div>
 
-        <!-- SECCIÓN 1: Portada -->
         <section id="portada" class="section-container active">
-            <div class="section-content" style="display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; height: 100%;">
-                <div class="card" style="max-width: 800px; width: 100%;">
-                    <i class="fa-solid fa-droplet" style="font-size: 4rem; color: var(--primary); margin-bottom: 20px;"></i>
-                    <h1 class="page-title" style="font-size: 4rem;">Pérdidas Primarias de Energía</h1>
-                    <h2 style="color: var(--text-muted); font-weight: 500; font-size: 1.8rem; margin-bottom: 40px;">Régimen Laminar y Turbulento</h2>
-                    
-                    <div style="background: var(--bg-color); padding: 20px; border-radius: 12px; display: inline-block;">
-                        <p style="margin: 0; font-weight: 600;">Autor: Juan Andrés Sandoval Herrera</p>
-                        <p style="margin: 0; color: var(--text-muted);">Mecánica de fluidos - Capítulo 9</p>
+            <div class="section-content" style="min-height: calc(100vh - 200px); display: flex; align-items: center; justify-content: center;">
+                <div class="card" style="max-width: 820px; width: 100%; text-align: center; padding: 42px 32px;">
+                    <svg width="72" height="72" viewBox="0 0 64 64" aria-hidden="true">
+                        <path d="M32 6C32 6 12 30 12 42a20 20 0 0 0 40 0C52 30 32 6 32 6z" fill="#0284c7"/>
+                        <ellipse cx="24" cy="40" rx="6" ry="8" fill="#bae6fd"/>
+                    </svg>
+                    <h1 class="page-title">Pérdidas primarias de energía</h1>
+                    <p style="font-size: 1.25rem; color: var(--text-muted); margin-bottom: 18px;">Régimen laminar y turbulento. Darcy-Weisbach, Haaland y Hazen-Williams.</p>
+                    <div class="pills">
+                        <span class="pill">f de Darcy</span>
+                        <span class="pill">Colebrook-White</span>
+                        <span class="pill">Haaland para el simulador</span>
+                        <span class="pill">Solo agua en Hazen-Williams</span>
+                    </div>
+                    <div style="background: var(--bg-color); padding: 16px 18px; border-radius: 12px; display: inline-block;">
+                        <p style="margin: 0; font-weight: 700;">Juan Andrés Sandoval Herrera</p>
+                        <p class="muted" style="margin: 4px 0 0;">Mecánica de fluidos · Capítulo 9</p>
                     </div>
                 </div>
             </div>
             <div class="bottom-nav">
-                <button class="btn-next" onclick="goTo('intro')">Iniciar Presentación <i class="fa-solid fa-arrow-right"></i></button>
+                <span></span>
+                <button class="btn-next" type="button" onclick="goTo('intro')">Iniciar presentación <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
             </div>
         </section>
 
-        <!-- SECCIÓN 2: Introducción -->
         <section id="intro" class="section-container">
             <div class="section-content">
-                <h2 class="page-subtitle">Conceptos Fundamentales</h2>
+                <h2 class="page-subtitle">Conceptos fundamentales</h2>
                 <div class="grid-2">
                     <div class="card">
-                        <p><strong>La viscosidad es a los fluidos, lo que el coeficiente de fricción es a los sólidos.</strong> A medida que aumentan la viscosidad, la velocidad y la rugosidad de las superficies en contacto, hay mayor resistencia al flujo y parte de la energía del movimiento se pierde en forma de calor.</p>
-                        <p>Estas pérdidas se denominan <strong>primarias o mayores</strong> porque representan el mayor porcentaje de pérdida energética en conductos rectos. Son clave para determinar la potencia exacta que una bomba debe suministrar al sistema.</p>
-                        <div class="image-placeholder">
-                                                    </div>
+                        <p>En un sólido, la resistencia al deslizamiento se resume en un coeficiente de fricción. En un fluido no hay un coeficiente único: la resistencia depende de la viscosidad, de la velocidad y, si el régimen es turbulento, de la rugosidad de la pared. Parte de la energía mecánica se disipa por esfuerzo cortante.</p>
+                        <p>Esa disipación, repartida a lo largo de un tramo recto, es la <strong>pérdida primaria</strong> (también llamada mayor o por fricción). Las <strong>pérdidas secundarias o localizadas</strong> —entradas, salidas, codos, válvulas— se calculan aparte y no entran en este capítulo.</p>
+                        <p>En una tubería larga las primarias suelen dominar, y por eso se llaman mayores. Si hay muchos accesorios, las localizadas pueden ser más grandes. El nombre no garantiza que siempre sean el mayor porcentaje.</p>
+                        <div class="callout info">
+                            <strong>Dónde entra h<sub>L</sub></strong>
+                            <p>Conocer la pérdida primaria sirve para dimensionar la bomba. No es, por sí sola, la potencia del sistema: también cuentan el desnivel, el cambio de velocidad y las pérdidas localizadas.</p>
+                        </div>
                     </div>
                     <div class="card">
                         <h3>Ecuación de Darcy-Weisbach</h3>
-                        <p>El cálculo general de las pérdidas primarias se efectúa utilizando esta ecuación universal:</p>
+                        <p>Vale en laminar y en turbulento, para tubería circular llena y flujo desarrollado. Lo que cambia de un régimen a otro es cómo se obtiene <em>f</em>.</p>
                         <div class="formula-box">
-                            <math xmlns="http://www.w3.org/1998/Math/MathML" display="block">
-                                <msub><mi>h</mi><mi>L</mi></msub>
-                                <mo>=</mo>
-                                <mi>f</mi>
-                                <mo>&#183;</mo>
-                                <mfrac><mi>L</mi><mi>D</mi></mfrac>
-                                <mo>&#183;</mo>
-                                <mfrac><msup><mi>v</mi><mn>2</mn></msup><mrow><mn>2</mn><mi>g</mi></mrow></mfrac>
-                            </math>
+                            <span class="eq-num">(1)</span>
+                            <div class="eq">
+                                <span><em>h</em><sub>L</sub></span><span>=</span><span><em>f</em></span>
+                                <span class="frac"><span class="n"><em>L</em></span><span class="d"><em>D</em></span></span>
+                                <span class="frac"><span class="n"><em>v</em><sup>2</sup></span><span class="d">2<em>g</em></span></span>
+                            </div>
                         </div>
-                        <ul class="styled-list">
-                            <li><i class="fa-solid fa-arrow-right"></i> <strong>h<sub>L</sub>:</strong> Pérdida de energía (m)</li>
-                            <li><i class="fa-solid fa-arrow-right"></i> <strong>f:</strong> Factor de fricción (Adimensional)</li>
-                            <li><i class="fa-solid fa-arrow-right"></i> <strong>L, D:</strong> Longitud y diámetro interno (m)</li>
-                            <li><i class="fa-solid fa-arrow-right"></i> <strong>v:</strong> Velocidad lineal promedio (m/s)</li>
-                        </ul>
+                        <div class="formula-box">
+                            <span class="eq-num">(2)</span>
+                            <div class="eq">
+                                <span>Δ<em>p</em><sub>f</sub></span><span>=</span><span><em>f</em></span>
+                                <span class="frac"><span class="n"><em>L</em></span><span class="d"><em>D</em></span></span>
+                                <span class="frac"><span class="n">ρ<em>v</em><sup>2</sup></span><span class="d">2</span></span>
+                                <span>= γ <em>h</em><sub>L</sub></span>
+                            </div>
+                        </div>
+                        <dl class="defs">
+                            <dt>h<sub>L</sub></dt><dd>Pérdida primaria, en metros de columna <em>del fluido que circula</em>, no de agua salvo que el fluido sea agua.</dd>
+                            <dt>f</dt><dd>Factor de fricción de Darcy. Adimensional.</dd>
+                            <dt>L, D</dt><dd>Longitud del tramo recto y diámetro interno, en m.</dd>
+                            <dt>v</dt><dd>Velocidad media, Q/A, en m/s. En este capítulo g = 9.81 m/s².</dd>
+                        </dl>
                     </div>
+                </div>
+
+                <div class="callout warn mt">
+                    <strong>No confundir el factor de Darcy con el de Fanning</strong>
+                    <p>En esta página, en Mott y en Çengel, <em>f</em> es el de Darcy: en laminar vale 64/Re y la pérdida es la ecuación (1). El factor de Fanning es cuatro veces menor, <em>f</em><sub>F</sub> = <em>f</em>/4, y la pérdida se escribe <em>h</em><sub>L</sub> = 4 <em>f</em><sub>F</sub> (L/D) (v²/2g). Mezclarlos multiplica o divide el resultado por 4.</p>
+                    <p>Compruebe el simulador en laminar. Si devuelve 64/Re, coincide con esta página. Si devuelve 16/Re, está usando Fanning y ese número no se sustituye en la ecuación (1).</p>
+                </div>
+
+                <div class="card mt">
+                    <h3>Ecuación de energía</h3>
+                    <p>Entre la sección 1, aguas arriba, y la sección 2, aguas abajo:</p>
+                    <div class="formula-box">
+                        <div class="eq-line">
+                            <em>p</em><sub>1</sub>/γ + <em>v</em><sub>1</sub>²/(2<em>g</em>) + <em>z</em><sub>1</sub> + <em>h</em><sub>bomba</sub>
+                            = <em>p</em><sub>2</sub>/γ + <em>v</em><sub>2</sub>²/(2<em>g</em>) + <em>z</em><sub>2</sub> + <em>h</em><sub>L</sub> + Σ<em>h</em><sub>loc</sub>
+                        </div>
+                    </div>
+                    <p class="muted">γ = ρg. Aquí <em>h</em><sub>L</sub> es solo la pérdida primaria. En otros libros <em>h</em><sub>f</sub> es la primaria y <em>h</em><sub>L</sub> es la total: no cambie de símbolo a mitad de un problema.</p>
+                    <figure class="figure">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 740 280" role="img" aria-label="Línea de energía y línea piezométrica en una tubería horizontal">
+                            <rect width="740" height="280" fill="#ffffff"/>
+                            <line x1="36" y1="248" x2="700" y2="248" stroke="#0f172a" stroke-width="1.2"/>
+                            <text x="44" y="242" font-family="Segoe UI, Helvetica, sans-serif" font-size="12" fill="#0f172a">datum</text>
+                            <rect x="110" y="168" width="500" height="32" rx="6" fill="#e2e8f0" stroke="#64748b"/>
+                            <polygon points="575,178 596,184 575,190" fill="#0284c7"/>
+                            <text x="300" y="189" font-family="Segoe UI, Helvetica, sans-serif" font-size="12" fill="#334155">tubería horizontal, D constante</text>
+                            <line x1="110" y1="46" x2="610" y2="116" stroke="#0369a1" stroke-width="2.6"/>
+                            <text x="116" y="40" font-family="Segoe UI, Helvetica, sans-serif" font-size="12" font-weight="700" fill="#0369a1">EGL</text>
+                            <line x1="110" y1="84" x2="610" y2="154" stroke="#0ea5e9" stroke-width="2" stroke-dasharray="7 4"/>
+                            <text x="116" y="78" font-family="Segoe UI, Helvetica, sans-serif" font-size="12" font-weight="700" fill="#0284c7">HGL</text>
+                            <line x1="168" y1="52" x2="168" y2="90" stroke="#64748b"/>
+                            <text x="174" y="76" font-family="Segoe UI, Helvetica, sans-serif" font-size="12" fill="#475569">v²/2g</text>
+                            <line x1="230" y1="98" x2="230" y2="184" stroke="#94a3b8" stroke-dasharray="3 3"/>
+                            <text x="236" y="146" font-family="Segoe UI, Helvetica, sans-serif" font-size="12" fill="#64748b">p/γ</text>
+                            <line x1="78" y1="184" x2="78" y2="248" stroke="#64748b"/>
+                            <text x="52" y="220" font-family="Segoe UI, Helvetica, sans-serif" font-size="12" fill="#475569">z</text>
+                            <line x1="648" y1="46" x2="648" y2="116" stroke="#b45309" stroke-width="1.6"/>
+                            <line x1="640" y1="46" x2="656" y2="46" stroke="#b45309"/>
+                            <line x1="640" y1="116" x2="656" y2="116" stroke="#b45309"/>
+                            <text x="662" y="86" font-family="Segoe UI, Helvetica, sans-serif" font-size="14" font-weight="700" fill="#b45309">hL</text>
+                            <line x1="110" y1="214" x2="610" y2="214" stroke="#94a3b8"/>
+                            <text x="360" y="232" text-anchor="middle" font-family="Segoe UI, Helvetica, sans-serif" font-size="12" fill="#475569">L</text>
+                            <text x="108" y="162" font-family="Segoe UI, Helvetica, sans-serif" font-size="13" font-weight="700" fill="#0f172a">1</text>
+                            <text x="598" y="162" font-family="Segoe UI, Helvetica, sans-serif" font-size="13" font-weight="700" fill="#0f172a">2</text>
+                        </svg>
+                        <figcaption>Si el diámetro es constante, v²/2g no cambia y la EGL cae paralela a la HGL. Esa caída es h<sub>L</sub>. No es igual al cambio de presión si hay desnivel: la presión depende de p/γ, no solo de la energía perdida.</figcaption>
+                    </figure>
+                </div>
+
+                <div class="card mt">
+                    <h3>Ruta de cálculo</h3>
+                    <p>Primero se escribe Darcy-Weisbach. Después se elige <em>f</em>. Hazen-Williams es un atajo empírico solo para agua; no reemplaza esta ruta.</p>
+                    <div class="route">
+                        <article class="lam">
+                            <h4>Re &lt; 2000</h4>
+                            <p>Laminar. <em>f</em> = 64/Re. La rugosidad no entra. No use Haaland.</p>
+                        </article>
+                        <article class="tr">
+                            <h4>2000 ≤ Re ≤ 4000</h4>
+                            <p>Transición. Ni 64/Re ni Haaland son confiables. No se diseña con el simulador en esta zona.</p>
+                        </article>
+                        <article class="tu">
+                            <h4>Re &gt; 4000</h4>
+                            <p>Turbulento. <em>f</em> = <em>f</em>(Re, ε/D). En el simulador se usa Haaland. Colebrook-White es la referencia.</p>
+                        </article>
+                    </div>
+                    <p class="muted" style="margin-top: 12px;">El corte 2000/4000 es el de Mott, bibliografía del capítulo. Çengel y Cimbala sitúan el límite laminar en 2300. Es una convención, no un interruptor físico.</p>
                 </div>
             </div>
             <div class="bottom-nav">
-                <button class="btn-next" onclick="goTo('laminar')">Siguiente: Régimen Laminar <i class="fa-solid fa-arrow-right"></i></button>
+                <button class="btn-prev" type="button" onclick="goTo('portada')">Atrás</button>
+                <button class="btn-next" type="button" onclick="goTo('laminar')">Siguiente: régimen laminar <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
             </div>
         </section>
 
-        <!-- SECCIÓN 3: Régimen Laminar -->
         <section id="laminar" class="section-container">
             <div class="section-content">
-                <h2 class="page-subtitle">Régimen Laminar</h2>
+                <h2 class="page-subtitle">Régimen laminar</h2>
                 <div class="grid-2">
                     <div class="card">
-                        <h3>Número de Reynolds (Re)</h3>
-                        <p>Agrupa las variables que determinan el régimen de transferencia. Para flujo laminar en tuberías, <strong>Re &lt; 2000</strong>. La transferencia ocurre por capas (perfil parabólico) de forma ordenada.</p>
+                        <h3>Número de Reynolds</h3>
                         <div class="formula-box">
-                            <math xmlns="http://www.w3.org/1998/Math/MathML" display="block">
-                                <mi>R</mi><mi>e</mi>
-                                <mo>=</mo>
-                                <mfrac><mrow><mi>ρ</mi><mi>v</mi><mi>D</mi></mrow><mi>μ</mi></mfrac>
-                                <mo>=</mo>
-                                <mfrac><mrow><mi>v</mi><mi>D</mi></mrow><mi>ν</mi></mfrac>
-                            </math>
+                            <span class="eq-num">(3)</span>
+                            <div class="eq">
+                                <span><em>Re</em></span><span>=</span>
+                                <span class="frac"><span class="n">ρ <em>v</em> <em>D</em></span><span class="d">μ</span></span>
+                                <span>=</span>
+                                <span class="frac"><span class="n"><em>v</em> <em>D</em></span><span class="d">ν</span></span>
+                            </div>
                         </div>
-                        <p style="font-size: 0.95rem; color: var(--text-muted);">Donde ρ es densidad, μ es viscosidad dinámica y ν es viscosidad cinemática.</p>
+                        <dl class="defs">
+                            <dt>ρ</dt><dd>Densidad, kg/m³. Si dan gravedad específica, ρ = SG × 1000 kg/m³.</dd>
+                            <dt>μ</dt><dd>Viscosidad dinámica, Pa·s = N·s/m².</dd>
+                            <dt>ν</dt><dd>Viscosidad cinemática, μ/ρ, en m²/s.</dd>
+                        </dl>
+                        <p style="margin-top: 12px;">Para agua a 20 °C puede usarse ρ = 998 kg/m³, μ = 1.002×10⁻³ Pa·s y ν = 1.004×10⁻⁶ m²/s. No use esos valores para crudo, glicerina ni aceites.</p>
+                        <div class="callout info">
+                            <strong>En laminar el fluido va en láminas</strong>
+                            <p>No hay mezcla transversal apreciable. En tubería circular el perfil desarrollado es una parábola y la velocidad en el eje es el doble de la velocidad media.</p>
+                        </div>
                     </div>
                     <div class="card">
-                        <h3>Cálculo de Pérdidas</h3>
-                        <p>En régimen laminar, el factor de fricción <strong>f</strong> no depende de la rugosidad, solo del número de Reynolds:</p>
+                        <h3>Factor de fricción y Hagen-Poiseuille</h3>
+                        <p>En tubería circular, con fluido newtoniano y flujo desarrollado, <em>f</em> no depende de la rugosidad:</p>
                         <div class="formula-box">
-                            <math xmlns="http://www.w3.org/1998/Math/MathML" display="block">
-                                <mi>f</mi>
-                                <mo>=</mo>
-                                <mfrac><mn>64</mn><mrow><mi>R</mi><mi>e</mi></mrow></mfrac>
-                            </math>
+                            <span class="eq-num">(4)</span>
+                            <div class="eq"><span><em>f</em></span><span>=</span><span class="frac"><span class="n">64</span><span class="d"><em>Re</em></span></span></div>
                         </div>
-                        <p>Sustituyendo esto en la ecuación de Darcy-Weisbach, las pérdidas primarias se pueden hallar directamente:</p>
+                        <p>Al sustituir (4) en (1) se obtiene la ley de Hagen-Poiseuille. El 2 de 2g convierte el 64 en 32:</p>
                         <div class="formula-box">
-                            <math xmlns="http://www.w3.org/1998/Math/MathML" display="block">
-                                <msub><mi>h</mi><mi>L</mi></msub>
-                                <mo>=</mo>
-                                <mn>32</mn>
-                                <mfrac><mrow><mi>L</mi><mi>μ</mi><mi>v</mi></mrow><mrow><mi>γ</mi><msup><mi>D</mi><mn>2</mn></msup></mrow></mfrac>
-                            </math>
+                            <span class="eq-num">(5)</span>
+                            <div class="eq">
+                                <span><em>h</em><sub>L</sub></span><span>=</span>
+                                <span class="frac"><span class="n">32 μ <em>L</em> <em>v</em></span><span class="d">γ <em>D</em><sup>2</sup></span></span>
+                                <span>=</span>
+                                <span class="frac"><span class="n">128 μ <em>L</em> <em>Q</em></span><span class="d">π γ <em>D</em><sup>4</sup></span></span>
+                            </div>
                         </div>
+                        <div class="formula-box">
+                            <span class="eq-num">(6)</span>
+                            <div class="eq">
+                                <span>Δ<em>p</em><sub>f</sub></span><span>=</span>
+                                <span class="frac"><span class="n">32 μ <em>L</em> <em>v</em></span><span class="d"><em>D</em><sup>2</sup></span></span>
+                                <span>=</span>
+                                <span class="frac"><span class="n">128 μ <em>L</em> <em>Q</em></span><span class="d">π <em>D</em><sup>4</sup></span></span>
+                            </div>
+                        </div>
+                        <p class="muted">Q = v π D²/4, en m³/s si D está en m. Estas formas ya incluyen <em>f</em>; no vuelva a multiplicar por 64/Re.</p>
+                    </div>
+                </div>
+                <div class="card mt">
+                    <figure class="figure">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 250" role="img" aria-label="Perfiles de velocidad laminar y turbulento">
+<rect width="720" height="250" fill="#ffffff"/>
+<text x="168" y="22" text-anchor="middle" font-family="Segoe UI, Helvetica, sans-serif" font-size="13" font-weight="700" fill="#0f172a">Laminar</text>
+<text x="520" y="22" text-anchor="middle" font-family="Segoe UI, Helvetica, sans-serif" font-size="13" font-weight="700" fill="#0f172a">Turbulento</text>
+<line x1="40" y1="40" x2="300" y2="40" stroke="#94a3b8" stroke-width="3"/>
+<line x1="40" y1="196" x2="300" y2="196" stroke="#94a3b8" stroke-width="3"/>
+<line x1="384" y1="40" x2="680" y2="40" stroke="#94a3b8" stroke-width="3"/>
+<line x1="384" y1="196" x2="680" y2="196" stroke="#94a3b8" stroke-width="3"/>
+<line x1="46" y1="118" x2="210" y2="118" stroke="#cbd5e1" stroke-dasharray="4 4"/>
+<line x1="390" y1="118" x2="560" y2="118" stroke="#cbd5e1" stroke-dasharray="4 4"/>
+<path d="M46.0,40.0 L60.6,43.9 L74.5,47.8 L87.6,51.7 L100.0,55.6 L111.6,59.5 L122.5,63.4 L132.6,67.3 L142.0,71.2 L150.6,75.1 L158.5,79.0 L165.6,82.9 L172.0,86.8 L177.6,90.7 L182.5,94.6 L186.6,98.5 L190.0,102.4 L192.6,106.3 L194.5,110.2 L195.6,114.1 L196.0,118.0 L195.6,121.9 L194.5,125.8 L192.6,129.7 L190.0,133.6 L186.6,137.5 L182.5,141.4 L177.6,145.3 L172.0,149.2 L165.6,153.1 L158.5,157.0 L150.6,160.9 L142.0,164.8 L132.6,168.7 L122.5,172.6 L111.6,176.5 L100.0,180.4 L87.6,184.3 L74.5,188.2 L60.6,192.1 L46.0,196.0" fill="rgba(124,58,237,0.08)" stroke="#7c3aed" stroke-width="2.2"/>
+<path d="M390.0,40.0 L487.8,43.9 L498.0,47.8 L504.4,51.7 L509.2,55.6 L513.1,59.5 L516.3,63.4 L519.1,67.3 L521.6,71.2 L523.8,75.1 L525.9,79.0 L527.7,82.9 L529.4,86.8 L531.0,90.7 L532.5,94.6 L534.0,98.5 L535.3,102.4 L536.6,106.3 L537.8,110.2 L538.9,114.1 L540.0,118.0 L538.9,121.9 L537.8,125.8 L536.6,129.7 L535.3,133.6 L534.0,137.5 L532.5,141.4 L531.0,145.3 L529.4,149.2 L527.7,153.1 L525.9,157.0 L523.8,160.9 L521.6,164.8 L519.1,168.7 L516.3,172.6 L513.1,176.5 L509.2,180.4 L504.4,184.3 L498.0,188.2 L487.8,192.1 L390.0,196.0" fill="rgba(2,132,199,0.08)" stroke="#0284c7" stroke-width="2.2"/>
+<line x1="121" y1="48" x2="121" y2="188" stroke="#7c3aed" stroke-dasharray="3 3" opacity="0.7"/>
+<text x="126" y="78" font-family="Segoe UI, Helvetica, sans-serif" font-size="11" fill="#6d28d9">v media</text>
+<text x="200" y="114" font-family="Segoe UI, Helvetica, sans-serif" font-size="11" fill="#6d28d9">v máx = 2v</text>
+<text x="548" y="114" font-family="Segoe UI, Helvetica, sans-serif" font-size="11" fill="#0369a1">v máx ≈ 1.2v</text>
+<text x="168" y="228" text-anchor="middle" font-family="Segoe UI, Helvetica, sans-serif" font-size="12" fill="#475569">Parábola. El esfuerzo es viscoso.</text>
+<text x="532" y="228" text-anchor="middle" font-family="Segoe UI, Helvetica, sans-serif" font-size="12" fill="#475569">Núcleo casi plano. El gradiente está en la pared.</text>
+</svg>
+                        <figcaption>Izquierda: parábola laminar, v<sub>máx</sub> = 2v. Derecha: perfil turbulento más plano, con el gradiente concentrado junto a la pared. Por eso, solo en turbulento, la rugosidad cambia el esfuerzo en la pared y entra en <em>f</em>.</figcaption>
+                    </figure>
+                    <div class="callout danger">
+                        <strong>En laminar no se usa el simulador de Haaland</strong>
+                        <p>Haaland, Swamee-Jain, Colebrook y el diagrama de Moody turbulento no aplican si Re &lt; 2000. Tampoco Hazen-Williams: es una fórmula de agua en régimen turbulento. Que la tubería sea nueva o vieja no cambia el resultado.</p>
                     </div>
                 </div>
             </div>
             <div class="bottom-nav">
-                <button class="btn-next" onclick="goTo('turbulento')">Siguiente: Régimen Turbulento <i class="fa-solid fa-arrow-right"></i></button>
+                <button class="btn-prev" type="button" onclick="goTo('intro')">Atrás</button>
+                <button class="btn-next" type="button" onclick="goTo('turbulento')">Siguiente: régimen turbulento <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
             </div>
         </section>
 
-        <!-- SECCIÓN 4: Régimen Turbulento -->
         <section id="turbulento" class="section-container">
             <div class="section-content">
-                <h2 class="page-subtitle">Régimen Turbulento</h2>
+                <h2 class="page-subtitle">Régimen turbulento</h2>
                 <div class="grid-2">
                     <div class="card">
-                        <p>Para Reynolds superiores a 4000 (<strong>Re &gt; 4000</strong>), el flujo es turbulento. Hay desorden en la transferencia y el perfil de velocidades es más achatado.</p>
-                        <p>Aquí, el factor <strong>f</strong> es función tanto del Reynolds como de la rugosidad relativa de la tubería (<strong>k = ε/D</strong>). Se puede calcular iterativamente o usando el <strong>Diagrama de Moody</strong>.</p>
-                        <div class="image-placeholder" style="min-height: 200px;">
-                                                    </div>
+                        <p>Para Re &gt; 4000 hay mezcla intensa. El perfil es más plano en el núcleo y el esfuerzo se concentra junto a la pared. Entonces <em>f</em> depende del Reynolds y de la rugosidad relativa:</p>
+                        <div class="formula-box">
+                            <div class="eq-line"><em>f</em> = <em>f</em> ( <em>Re</em> , ε/<em>D</em> )</div>
+                        </div>
+                        <div class="callout warn">
+                            <strong>ε no es ε/D</strong>
+                            <p><strong>ε</strong> es la rugosidad absoluta, en metros: la altura equivalente de las asperezas. <strong>ε/D</strong> es la rugosidad relativa, adimensional. ε y D tienen que estar en la misma unidad antes de dividir.</p>
+                            <p>En muchos textos en español la rugosidad absoluta se llama <em>k</em> o ε. En una versión anterior de esta página <em>k</em> significaba ε/D. Esa doble lectura hace fallar el simulador. Aquí no se usa <em>k</em>.</p>
+                        </div>
+                        <p>En tubo liso, o poco rugoso, <em>f</em> baja si Re sube. Si ε/D es alto y Re es muy grande, la curva del diagrama se vuelve horizontal: <em>f</em> ya no depende de Re y solo crece con ε/D. No es cierto, en general, que “a mayor velocidad, menor <em>f</em>”.</p>
                     </div>
                     <div class="card">
-                        <h3>Ecuación de Swamee y Jain</h3>
-                        <p>Es una ecuación <strong>explícita</strong> (no requiere iteración) de gran precisión para hallar el factor de fricción en flujo turbulento:</p>
-                        <div class="formula-box">
-                            <math xmlns="http://www.w3.org/1998/Math/MathML" display="block">
-                                <mi>f</mi>
-                                <mo>=</mo>
-                                <mfrac>
-                                    <mn>0.25</mn>
-                                    <msup>
-                                        <mrow>
-                                            <mo>[</mo>
-                                            <msub><mi>log</mi><mn>10</mn></msub>
-                                            <mo>(</mo>
-                                            <mfrac><mi>k</mi><mn>3.7</mn></mfrac>
-                                            <mo>+</mo>
-                                            <mfrac><mn>5.74</mn><mrow><mi>R</mi><msup><mi>e</mi><mn>0.9</mn></msup></mrow></mfrac>
-                                            <mo>)</mo>
-                                            <mo>]</mo>
-                                        </mrow>
-                                        <mn>2</mn>
-                                    </msup>
-                                </mfrac>
-                            </math>
+                        <h3>Rugosidad absoluta típica</h3>
+                        <p class="muted">Valores de rugosidad equivalente de arena, orden de magnitud de Moody y de Mott. No salen de C<sub>h</sub> ni al revés.</p>
+                        <div class="table-wrap">
+                            <table>
+                                <thead><tr><th>Material</th><th class="num">ε (mm)</th><th class="num">ε (m)</th></tr></thead>
+                                <tbody>
+                                    <tr><td>Cobre, latón, vidrio, tubo estirado</td><td class="num">0.0015</td><td class="num">1.5×10⁻⁶</td></tr>
+                                    <tr><td>PVC y plásticos lisos</td><td class="num">0.0015–0.007</td><td class="num">1.5×10⁻⁶ – 7×10⁻⁶</td></tr>
+                                    <tr><td>Acero comercial o hierro forjado</td><td class="num">0.046</td><td class="num">4.6×10⁻⁵</td></tr>
+                                    <tr><td>Hierro galvanizado</td><td class="num">0.15</td><td class="num">1.5×10⁻⁴</td></tr>
+                                    <tr><td>Hierro fundido</td><td class="num">0.26</td><td class="num">2.6×10⁻⁴</td></tr>
+                                    <tr><td>Concreto</td><td class="num">0.3–3</td><td class="num">3×10⁻⁴ – 3×10⁻³</td></tr>
+                                </tbody>
+                            </table>
                         </div>
-                        <ul class="styled-list" style="margin-top: 15px;">
-                            <li><i class="fa-solid fa-check"></i> A mayor Reynolds (velocidad alta), menor f.</li>
-                            <li><i class="fa-solid fa-check"></i> A mayor rugosidad <em>k</em>, mayor f.</li>
-                        </ul>
                     </div>
+                </div>
+
+                <div class="card mt">
+                    <h3>Colebrook-White: la referencia, y es implícita</h3>
+                    <p>El diagrama de Moody es la gráfica de esta ecuación. No es una solución exacta de las ecuaciones de Navier-Stokes: es el ajuste de referencia contra el cual se miden Haaland y Swamee-Jain.</p>
+                    <div class="formula-box">
+                        <span class="eq-num">(7)</span>
+                        <div class="eq-line">1/√<em>f</em> = −2.0 log<sub>10</sub> [ (ε/<em>D</em>)/3.7 + 2.51 / (<em>Re</em> √<em>f</em>) ]</div>
+                    </div>
+                    <p><em>f</em> está en los dos lados. No se despeja con álgebra. Se estima con Haaland y se sustituye dos o tres veces hasta que no cambie. Algunos textos escriben 2.52 en lugar de 2.51; en este curso la diferencia no importa.</p>
+                    <div class="grid-2">
+                        <div>
+                            <h4>Tubo liso, ε = 0</h4>
+                            <p>El primer término desaparece. Una aproximación explícita, solo para tubo liso y 4000 &lt; Re &lt; 10⁵, es la de Blasius: <em>f</em> = 0.316 / Re<sup>0.25</sup>. No reemplaza a Haaland si el simulador del curso usa Haaland.</p>
+                        </div>
+                        <div>
+                            <h4>Zona rugosa completa</h4>
+                            <p>Si el término de rugosidad domina, <em>f</em> deja de depender de Re:</p>
+                            <p class="eq-line">1/√<em>f</em> = −2.0 log<sub>10</sub> [ (ε/<em>D</em>)/3.7 ]</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card mt">
+                    <h3>Swamee-Jain: explícita, no exacta</h3>
+                    <p>También evita la iteración. Es una aproximación de Colebrook, útil en cálculo manual, con error usual del orden del 1 % y que puede acercarse al 3 % en los bordes de su rango (5000 ≤ Re ≤ 10⁸ y 10⁻⁶ ≤ ε/D ≤ 10⁻²).</p>
+                    <div class="formula-box">
+                        <span class="eq-num">(8)</span>
+                        <div class="eq-line"><em>f</em> = 0.25 / { log<sub>10</sub> [ (ε/<em>D</em>)/3.7 + 5.74 / Re<sup>0.9</sup> ] }²</div>
+                    </div>
+                    <p class="muted">Equivale a <em>f</em> = { −2 log<sub>10</sub> [ (ε/D)/3.7 + 5.74/Re<sup>0.9</sup> ] }⁻². El logaritmo es negativo; al elevar al cuadrado el resultado queda positivo. No es “el método exacto”.</p>
+                </div>
+
+                <div class="card mt">
+                    <h3>Cómo leer el diagrama</h3>
+                    <figure class="figure">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 500" role="img" aria-labelledby="moodyTitle moodyDesc">
+<title id="moodyTitle">Esquema del diagrama de Moody</title>
+<desc id="moodyDesc">Factor de Darcy contra el número de Reynolds, con la recta laminar y curvas de Colebrook-White para varias rugosidades relativas.</desc>
+<rect width="880" height="500" fill="#ffffff"/>
+<defs><clipPath id="moodyClip"><rect x="64" y="28" width="620" height="400"/></clipPath></defs>
+<rect x="101.3" y="28" width="37.3" height="400" fill="#fef3c7"/>
+<text x="120.0" y="44" text-anchor="middle" font-family="Segoe UI, Helvetica, sans-serif" font-size="10" fill="#92400e">transición</text>
+<line x1="64.0" y1="28" x2="64.0" y2="428" stroke="#e2e8f0"/>
+<text x="57.0" y="448" text-anchor="end" font-family="Segoe UI, Helvetica, sans-serif" font-size="12" fill="#475569">10</text>
+<text x="59.0" y="442" font-family="Segoe UI, Helvetica, sans-serif" font-size="9" fill="#475569">3</text>
+<line x1="188.0" y1="28" x2="188.0" y2="428" stroke="#e2e8f0"/>
+<text x="181.0" y="448" text-anchor="end" font-family="Segoe UI, Helvetica, sans-serif" font-size="12" fill="#475569">10</text>
+<text x="183.0" y="442" font-family="Segoe UI, Helvetica, sans-serif" font-size="9" fill="#475569">4</text>
+<line x1="312.0" y1="28" x2="312.0" y2="428" stroke="#e2e8f0"/>
+<text x="305.0" y="448" text-anchor="end" font-family="Segoe UI, Helvetica, sans-serif" font-size="12" fill="#475569">10</text>
+<text x="307.0" y="442" font-family="Segoe UI, Helvetica, sans-serif" font-size="9" fill="#475569">5</text>
+<line x1="436.0" y1="28" x2="436.0" y2="428" stroke="#e2e8f0"/>
+<text x="429.0" y="448" text-anchor="end" font-family="Segoe UI, Helvetica, sans-serif" font-size="12" fill="#475569">10</text>
+<text x="431.0" y="442" font-family="Segoe UI, Helvetica, sans-serif" font-size="9" fill="#475569">6</text>
+<line x1="560.0" y1="28" x2="560.0" y2="428" stroke="#e2e8f0"/>
+<text x="553.0" y="448" text-anchor="end" font-family="Segoe UI, Helvetica, sans-serif" font-size="12" fill="#475569">10</text>
+<text x="555.0" y="442" font-family="Segoe UI, Helvetica, sans-serif" font-size="9" fill="#475569">7</text>
+<line x1="684.0" y1="28" x2="684.0" y2="428" stroke="#e2e8f0"/>
+<text x="677.0" y="448" text-anchor="end" font-family="Segoe UI, Helvetica, sans-serif" font-size="12" fill="#475569">10</text>
+<text x="679.0" y="442" font-family="Segoe UI, Helvetica, sans-serif" font-size="9" fill="#475569">8</text>
+<line x1="64" y1="428.0" x2="684" y2="428.0" stroke="#e2e8f0"/>
+<text x="58" y="432.0" text-anchor="end" font-family="Segoe UI, Helvetica, sans-serif" font-size="11" fill="#475569">0.008</text>
+<line x1="64" y1="392.7" x2="684" y2="392.7" stroke="#e2e8f0"/>
+<text x="58" y="396.7" text-anchor="end" font-family="Segoe UI, Helvetica, sans-serif" font-size="11" fill="#475569">0.01</text>
+<line x1="64" y1="282.9" x2="684" y2="282.9" stroke="#e2e8f0"/>
+<text x="58" y="286.9" text-anchor="end" font-family="Segoe UI, Helvetica, sans-serif" font-size="11" fill="#475569">0.02</text>
+<line x1="64" y1="218.7" x2="684" y2="218.7" stroke="#e2e8f0"/>
+<text x="58" y="222.7" text-anchor="end" font-family="Segoe UI, Helvetica, sans-serif" font-size="11" fill="#475569">0.03</text>
+<line x1="64" y1="173.1" x2="684" y2="173.1" stroke="#e2e8f0"/>
+<text x="58" y="177.1" text-anchor="end" font-family="Segoe UI, Helvetica, sans-serif" font-size="11" fill="#475569">0.04</text>
+<line x1="64" y1="137.8" x2="684" y2="137.8" stroke="#e2e8f0"/>
+<text x="58" y="141.8" text-anchor="end" font-family="Segoe UI, Helvetica, sans-serif" font-size="11" fill="#475569">0.05</text>
+<line x1="64" y1="108.9" x2="684" y2="108.9" stroke="#e2e8f0"/>
+<text x="58" y="112.9" text-anchor="end" font-family="Segoe UI, Helvetica, sans-serif" font-size="11" fill="#475569">0.06</text>
+<line x1="64" y1="63.3" x2="684" y2="63.3" stroke="#e2e8f0"/>
+<text x="58" y="67.3" text-anchor="end" font-family="Segoe UI, Helvetica, sans-serif" font-size="11" fill="#475569">0.08</text>
+<line x1="64" y1="28.0" x2="684" y2="28.0" stroke="#e2e8f0"/>
+<text x="58" y="32.0" text-anchor="end" font-family="Segoe UI, Helvetica, sans-serif" font-size="11" fill="#475569">0.10</text>
+<rect x="64" y="28" width="620" height="400" fill="none" stroke="#94a3b8"/>
+<g clip-path="url(#moodyClip)">
+<path d="M64.0,98.7 L66.1,104.9 L68.2,111.1 L70.3,117.3 L72.4,123.5 L74.6,129.7 L76.7,135.9 L78.8,142.2 L80.9,148.4 L83.0,154.6 L85.1,160.8 L87.2,167.0 L89.3,173.2 L91.5,179.4 L93.6,185.6 L95.7,191.8 L97.8,198.1 L99.9,204.3" fill="none" stroke="#7c3aed" stroke-width="2.4" stroke-linecap="round"/>
+<path d="M138.7,173.5 L144.8,178.8 L150.9,183.9 L157.0,189.1 L163.1,194.1 L169.2,199.1 L175.3,204.0 L181.4,208.9 L187.5,213.7 L193.6,218.4 L199.7,223.1 L205.8,227.7 L211.9,232.2 L218.0,236.7 L224.1,241.2 L230.2,245.5 L236.3,249.9 L242.4,254.2 L248.5,258.4 L254.6,262.6 L260.7,266.7 L266.8,270.8 L272.9,274.8 L279.0,278.8 L285.1,282.8 L291.2,286.7 L297.3,290.5 L303.4,294.4 L309.5,298.2 L315.6,301.9 L321.7,305.6 L327.8,309.3 L334.0,312.9 L340.1,316.5 L346.2,320.0 L352.3,323.5 L358.4,327.0 L364.5,330.5 L370.6,333.9 L376.7,337.3 L382.8,340.6 L388.9,343.9 L395.0,347.2 L401.1,350.5 L407.2,353.7 L413.3,356.9 L419.4,360.1 L425.5,363.2 L431.6,366.3 L437.7,369.4 L443.8,372.5 L449.9,375.5 L456.0,378.5 L462.1,381.5 L468.2,384.4 L474.3,387.3 L480.4,390.2 L486.5,393.1 L492.6,396.0 L498.7,398.8 L504.8,401.6 L510.9,404.4 L517.0,407.1 L523.1,409.9 L529.2,412.6 L535.4,415.3 L541.5,418.0 L547.6,420.6 L553.7,423.3 L559.8,425.9" fill="none" stroke="#0369a1" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M138.7,173.4 L144.8,178.7 L150.9,183.9 L157.0,189.0 L163.1,194.1 L169.2,199.1 L175.3,204.0 L181.4,208.8 L187.5,213.6 L193.6,218.3 L199.7,223.0 L205.8,227.6 L211.9,232.1 L218.0,236.6 L224.1,241.0 L230.2,245.4 L236.3,249.7 L242.4,254.0 L248.5,258.2 L254.6,262.4 L260.7,266.5 L266.8,270.5 L272.9,274.6 L279.0,278.5 L285.1,282.5 L291.2,286.3 L297.3,290.2 L303.4,294.0 L309.5,297.7 L315.6,301.4 L321.7,305.0 L327.8,308.7 L334.0,312.2 L340.1,315.8 L346.2,319.2 L352.3,322.7 L358.4,326.1 L364.5,329.4 L370.6,332.8 L376.7,336.0 L382.8,339.3 L388.9,342.4 L395.0,345.6 L401.1,348.7 L407.2,351.7 L413.3,354.7 L419.4,357.7 L425.5,360.6 L431.6,363.5 L437.7,366.3 L443.8,369.1 L449.9,371.8 L456.0,374.4 L462.1,377.0 L468.2,379.6 L474.3,382.0 L480.4,384.5 L486.5,386.8 L492.6,389.1 L498.7,391.3 L504.8,393.5 L510.9,395.5 L517.0,397.5 L523.1,399.5 L529.2,401.3 L535.4,403.1 L541.5,404.8 L547.6,406.4 L553.7,407.9 L559.8,409.4 L565.9,410.7 L572.0,412.0 L578.1,413.2 L584.2,414.4 L590.3,415.4 L596.4,416.4 L602.5,417.3 L608.6,418.2 L614.7,419.0 L620.8,419.7 L626.9,420.3 L633.0,421.0 L639.1,421.5 L645.2,422.0 L651.3,422.5 L657.4,422.9 L663.5,423.3 L669.6,423.6 L675.7,424.0 L681.8,424.2" fill="none" stroke="#0284c7" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M138.7,173.1 L144.8,178.3 L150.9,183.5 L157.0,188.6 L163.1,193.6 L169.2,198.5 L175.3,203.4 L181.4,208.2 L187.5,212.9 L193.6,217.5 L199.7,222.1 L205.8,226.7 L211.9,231.1 L218.0,235.5 L224.1,239.9 L230.2,244.1 L236.3,248.3 L242.4,252.5 L248.5,256.5 L254.6,260.6 L260.7,264.5 L266.8,268.4 L272.9,272.2 L279.0,276.0 L285.1,279.7 L291.2,283.3 L297.3,286.8 L303.4,290.3 L309.5,293.8 L315.6,297.1 L321.7,300.4 L327.8,303.6 L334.0,306.7 L340.1,309.7 L346.2,312.7 L352.3,315.6 L358.4,318.4 L364.5,321.1 L370.6,323.7 L376.7,326.2 L382.8,328.7 L388.9,331.0 L395.0,333.3 L401.1,335.4 L407.2,337.5 L413.3,339.4 L419.4,341.3 L425.5,343.0 L431.6,344.7 L437.7,346.2 L443.8,347.7 L449.9,349.1 L456.0,350.4 L462.1,351.6 L468.2,352.7 L474.3,353.7 L480.4,354.6 L486.5,355.5 L492.6,356.3 L498.7,357.0 L504.8,357.7 L510.9,358.3 L517.0,358.9 L523.1,359.4 L529.2,359.9 L535.4,360.3 L541.5,360.7 L547.6,361.0 L553.7,361.3 L559.8,361.6 L565.9,361.9 L572.0,362.1 L578.1,362.3 L584.2,362.5 L590.3,362.6 L596.4,362.8 L602.5,362.9 L608.6,363.0 L614.7,363.1 L620.8,363.2 L626.9,363.3 L633.0,363.4 L639.1,363.5 L645.2,363.5 L651.3,363.6 L657.4,363.6 L663.5,363.7 L669.6,363.7 L675.7,363.8 L681.8,363.8" fill="none" stroke="#0f766e" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M138.7,169.5 L144.8,174.5 L150.9,179.3 L157.0,184.1 L163.1,188.7 L169.2,193.2 L175.3,197.7 L181.4,202.0 L187.5,206.2 L193.6,210.3 L199.7,214.3 L205.8,218.2 L211.9,222.0 L218.0,225.7 L224.1,229.2 L230.2,232.6 L236.3,235.9 L242.4,239.1 L248.5,242.2 L254.6,245.1 L260.7,247.9 L266.8,250.6 L272.9,253.2 L279.0,255.6 L285.1,257.9 L291.2,260.1 L297.3,262.1 L303.4,264.0 L309.5,265.8 L315.6,267.5 L321.7,269.1 L327.8,270.6 L334.0,271.9 L340.1,273.2 L346.2,274.3 L352.3,275.4 L358.4,276.4 L364.5,277.3 L370.6,278.1 L376.7,278.9 L382.8,279.5 L388.9,280.2 L395.0,280.7 L401.1,281.2 L407.2,281.7 L413.3,282.1 L419.4,282.5 L425.5,282.8 L431.6,283.1 L437.7,283.4 L443.8,283.7 L449.9,283.9 L456.0,284.1 L462.1,284.3 L468.2,284.4 L474.3,284.6 L480.4,284.7 L486.5,284.8 L492.6,284.9 L498.7,285.0 L504.8,285.1 L510.9,285.2 L517.0,285.2 L523.1,285.3 L529.2,285.4 L535.4,285.4 L541.5,285.4 L547.6,285.5 L553.7,285.5 L559.8,285.5 L565.9,285.6 L572.0,285.6 L578.1,285.6 L584.2,285.6 L590.3,285.7 L596.4,285.7 L602.5,285.7 L608.6,285.7 L614.7,285.7 L620.8,285.7 L626.9,285.7 L633.0,285.7 L639.1,285.7 L645.2,285.7 L651.3,285.8 L657.4,285.8 L663.5,285.8 L669.6,285.8 L675.7,285.8 L681.8,285.8" fill="none" stroke="#c2410c" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M138.7,140.7 L144.8,143.8 L150.9,146.8 L157.0,149.6 L163.1,152.2 L169.2,154.6 L175.3,156.9 L181.4,159.1 L187.5,161.0 L193.6,162.9 L199.7,164.6 L205.8,166.1 L211.9,167.6 L218.0,168.9 L224.1,170.1 L230.2,171.2 L236.3,172.2 L242.4,173.2 L248.5,174.0 L254.6,174.8 L260.7,175.4 L266.8,176.1 L272.9,176.6 L279.0,177.2 L285.1,177.6 L291.2,178.0 L297.3,178.4 L303.4,178.7 L309.5,179.0 L315.6,179.3 L321.7,179.6 L327.8,179.8 L334.0,180.0 L340.1,180.1 L346.2,180.3 L352.3,180.4 L358.4,180.6 L364.5,180.7 L370.6,180.8 L376.7,180.9 L382.8,181.0 L388.9,181.0 L395.0,181.1 L401.1,181.2 L407.2,181.2 L413.3,181.3 L419.4,181.3 L425.5,181.3 L431.6,181.4 L437.7,181.4 L443.8,181.4 L449.9,181.4 L456.0,181.5 L462.1,181.5 L468.2,181.5 L474.3,181.5 L480.4,181.5 L486.5,181.5 L492.6,181.5 L498.7,181.6 L504.8,181.6 L510.9,181.6 L517.0,181.6 L523.1,181.6 L529.2,181.6 L535.4,181.6 L541.5,181.6 L547.6,181.6 L553.7,181.6 L559.8,181.6 L565.9,181.6 L572.0,181.6 L578.1,181.6 L584.2,181.6 L590.3,181.6 L596.4,181.6 L602.5,181.6 L608.6,181.6 L614.7,181.6 L620.8,181.6 L626.9,181.6 L633.0,181.6 L639.1,181.6 L645.2,181.6 L651.3,181.6 L657.4,181.6 L663.5,181.6 L669.6,181.6 L675.7,181.6 L681.8,181.6" fill="none" stroke="#be123c" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M138.7,69.4 L144.8,70.6 L150.9,71.6 L157.0,72.5 L163.1,73.4 L169.2,74.2 L175.3,74.9 L181.4,75.5 L187.5,76.1 L193.6,76.6 L199.7,77.0 L205.8,77.5 L211.9,77.8 L218.0,78.2 L224.1,78.5 L230.2,78.7 L236.3,79.0 L242.4,79.2 L248.5,79.4 L254.6,79.6 L260.7,79.7 L266.8,79.8 L272.9,80.0 L279.0,80.1 L285.1,80.2 L291.2,80.3 L297.3,80.3 L303.4,80.4 L309.5,80.5 L315.6,80.5 L321.7,80.6 L327.8,80.6 L334.0,80.7 L340.1,80.7 L346.2,80.7 L352.3,80.8 L358.4,80.8 L364.5,80.8 L370.6,80.8 L376.7,80.9 L382.8,80.9 L388.9,80.9 L395.0,80.9 L401.1,80.9 L407.2,80.9 L413.3,80.9 L419.4,80.9 L425.5,81.0 L431.6,81.0 L437.7,81.0 L443.8,81.0 L449.9,81.0 L456.0,81.0 L462.1,81.0 L468.2,81.0 L474.3,81.0 L480.4,81.0 L486.5,81.0 L492.6,81.0 L498.7,81.0 L504.8,81.0 L510.9,81.0 L517.0,81.0 L523.1,81.0 L529.2,81.0 L535.4,81.0 L541.5,81.0 L547.6,81.0 L553.7,81.0 L559.8,81.0 L565.9,81.0 L572.0,81.0 L578.1,81.0 L584.2,81.0 L590.3,81.0 L596.4,81.0 L602.5,81.0 L608.6,81.0 L614.7,81.0 L620.8,81.0 L626.9,81.0 L633.0,81.0 L639.1,81.0 L645.2,81.0 L651.3,81.0 L657.4,81.0 L663.5,81.0 L669.6,81.0 L675.7,81.0 L681.8,81.0" fill="none" stroke="#44403c" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="69.9" cy="115.9" r="5" fill="#0f172a" stroke="#ffffff" stroke-width="1.5"/>
+<text x="77.9" y="107.9" text-anchor="start" font-family="Segoe UI, Helvetica, sans-serif" font-size="11" font-weight="700" fill="#0f172a">Ej. 1</text>
+<circle cx="352.6" cy="324.3" r="5" fill="#0f172a" stroke="#ffffff" stroke-width="1.5"/>
+<text x="360.6" y="316.3" text-anchor="start" font-family="Segoe UI, Helvetica, sans-serif" font-size="11" font-weight="700" fill="#0f172a">Ej. 2</text>
+</g>
+<text x="704" y="42" font-family="Segoe UI, Helvetica, sans-serif" font-size="11" font-weight="700" fill="#0f172a">ε/D</text>
+<line x1="704" y1="64" x2="722" y2="64" stroke="#7c3aed" stroke-width="2.6" stroke-linecap="round"/>
+<text x="728" y="68" font-family="Segoe UI, Helvetica, sans-serif" font-size="11" fill="#334155">laminar</text>
+<line x1="704" y1="86" x2="722" y2="86" stroke="#0369a1" stroke-width="2.6" stroke-linecap="round"/>
+<text x="728" y="90" font-family="Segoe UI, Helvetica, sans-serif" font-size="11" fill="#334155">lisa</text>
+<line x1="704" y1="108" x2="722" y2="108" stroke="#0284c7" stroke-width="2.6" stroke-linecap="round"/>
+<text x="728" y="112" font-family="Segoe UI, Helvetica, sans-serif" font-size="11" fill="#334155">1e-5</text>
+<line x1="704" y1="130" x2="722" y2="130" stroke="#0f766e" stroke-width="2.6" stroke-linecap="round"/>
+<text x="728" y="134" font-family="Segoe UI, Helvetica, sans-serif" font-size="11" fill="#334155">1e-4</text>
+<line x1="704" y1="152" x2="722" y2="152" stroke="#c2410c" stroke-width="2.6" stroke-linecap="round"/>
+<text x="728" y="156" font-family="Segoe UI, Helvetica, sans-serif" font-size="11" fill="#334155">1e-3</text>
+<line x1="704" y1="174" x2="722" y2="174" stroke="#be123c" stroke-width="2.6" stroke-linecap="round"/>
+<text x="728" y="178" font-family="Segoe UI, Helvetica, sans-serif" font-size="11" fill="#334155">0.01</text>
+<line x1="704" y1="196" x2="722" y2="196" stroke="#44403c" stroke-width="2.6" stroke-linecap="round"/>
+<text x="728" y="200" font-family="Segoe UI, Helvetica, sans-serif" font-size="11" fill="#334155">0.05</text>
+<text x="374" y="484" text-anchor="middle" font-family="Segoe UI, Helvetica, sans-serif" font-size="13" fill="#0f172a">Número de Reynolds, Re</text>
+<text transform="translate(16,228) rotate(-90)" text-anchor="middle" font-family="Segoe UI, Helvetica, sans-serif" font-size="13" fill="#0f172a">Factor de Darcy, f</text>
+</svg>
+                        <figcaption>Esquema calculado con Colebrook-White, no una lámina para leer la tercera cifra. La recta violeta es f = 64/Re. La franja ámbar es la transición: no hay curva de diseño. A la derecha, cada curva es una rugosidad relativa. El valor que se usa en un problema es el de Haaland o el de Colebrook.</figcaption>
+                    </figure>
                 </div>
             </div>
             <div class="bottom-nav">
-                <button class="btn-next" onclick="goTo('hazen')">Siguiente: Metodología Hazen-Williams <i class="fa-solid fa-arrow-right"></i></button>
+                <button class="btn-prev" type="button" onclick="goTo('laminar')">Atrás</button>
+                <button class="btn-next" type="button" onclick="goTo('haaland')">Siguiente: Haaland y el simulador <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
             </div>
         </section>
 
-        <!-- SECCIÓN 5: Hazen - Williams -->
+        <section id="haaland" class="section-container">
+            <div class="section-content">
+                <h2 class="page-subtitle">Ecuación de Haaland</h2>
+                <div class="callout danger">
+                    <strong>Solo si Re &gt; 4000</strong>
+                    <p>Haaland aproxima Colebrook-White. Sirve para no iterar y es la ecuación del simulador del curso. No se aplica en laminar ni se toma como resultado de diseño en transición.</p>
+                </div>
+
+                <div class="card">
+                    <p class="muted">S. E. Haaland, 1983. El factor que entrega es el de Darcy, el de la ecuación (1).</p>
+                    <div class="formula-box hero">
+                        <span class="eq-num">(9)</span>
+                        <div class="eq-line">1/√<em>f</em> = −1.8 log<sub>10</sub> [ ( (ε/<em>D</em>) / 3.7 )<sup>1.11</sup> + 6.9/<em>Re</em> ]</div>
+                    </div>
+                    <div class="formula-box hero">
+                        <div class="eq-line"><em>f</em> = { −1.8 log<sub>10</sub> [ ( (ε/<em>D</em>) / 3.7 )<sup>1.11</sup> + 6.9/<em>Re</em> ] }<sup>−2</sup></div>
+                    </div>
+                    <div class="callout warn">
+                        <strong>Tres errores que cambian el resultado</strong>
+                        <p>El exponente 1.11 afecta solo a (ε/D)/3.7, no a toda la suma. (ε/(3.7D))<sup>1.11</sup> es lo mismo que ((ε/D)/3.7)<sup>1.11</sup>.</p>
+                        <p>log<sub>10</sub> es logaritmo decimal. En la calculadora científica, log. En Excel, LOG10. En Python, math.log10. En muchos lenguajes <em>log</em> es el logaritmo natural: usarlo divide <em>f</em> aproximadamente por 5.3.</p>
+                        <p>Si el simulador devuelve un <em>f</em> cerca de la cuarta parte del calculado aquí, entregó Fanning. No lo sustituya en la ecuación (1).</p>
+                    </div>
+                    <div class="codebox has-copy">
+                        <button class="copy-btn" type="button" onclick="copiarTexto('codigo-haaland', this)">Copiar</button>
+                        <p id="codigo-haaland"><span class="tag">Forma para programar</span><br>
+f = (-1.8 * log10( ((eps/D)/3.7)^1.11 + 6.9/Re ))^(-2)<br><br>
+<span class="tag">Excel</span><br>
+=(-1.8*LOG10(((eps_D)/3.7)^1.11+6.9/Re))^(-2)<br><br>
+<span class="tag">Python</span><br>
+f = (-1.8*math.log10((rel/3.7)**1.11 + 6.9/Re))**(-2)</p>
+                    </div>
+                    <p>Dentro del rango aproximado 4000 ≤ Re ≤ 10⁸ y 10⁻⁶ ≤ ε/D ≤ 0.05, la diferencia frente a Colebrook suele quedar en el orden del 2 % o menos. Fuera de ese rango no se extrapola.</p>
+                </div>
+
+                <div class="grid-2 mt">
+                    <div class="card">
+                        <h3>Qué se digita en el simulador</h3>
+                        <ol class="steps">
+                            <li>Pase todo a SI. D es el diámetro interno, en m. ε, si se pide absoluta, también en m.</li>
+                            <li>Calcule Re = ρvD/μ. Si Re &lt; 2000, abandone Haaland y use f = 64/Re.</li>
+                            <li>Si el simulador pide rugosidad relativa, digite ε/D, sin unidades. Si pide absoluta, digite ε en la unidad que indique la casilla: 1.5×10⁻⁶ m es 0.0015 mm.</li>
+                            <li>Lea <em>f</em> y sustitúyalo en Darcy-Weisbach. h<sub>L</sub> queda en metros del fluido.</li>
+                        </ol>
+                        <div class="table-wrap">
+                            <table>
+                                <thead><tr><th>Casilla</th><th>Símbolo</th><th>No digite</th></tr></thead>
+                                <tbody>
+                                    <tr><td>Rugosidad absoluta</td><td>ε en m, mm o ft, según pida</td><td>ε/D en esa casilla</td></tr>
+                                    <tr><td>Rugosidad relativa</td><td>ε/D adimensional</td><td>ε en metros</td></tr>
+                                    <tr><td>Factor de fricción</td><td>f de Darcy</td><td>f de Fanning, ni C<sub>h</sub></td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <h3>Comprobación con números redondos</h3>
+                        <p>Para Re = 212366 y ε/D = 1.5×10⁻⁵, que es el caso del ejemplo del agua:</p>
+                        <ol class="steps">
+                            <li>(ε/D)/3.7 = 4.054×10⁻⁶</li>
+                            <li>Ese término elevado a 1.11 = 1.035×10⁻⁶</li>
+                            <li>6.9/Re = 3.249×10⁻⁵. La suma es 3.353×10⁻⁵</li>
+                            <li>log<sub>10</sub> de la suma = −4.475. Entonces 1/√f = 8.055</li>
+                            <li>f = 1/8.055² = 0.0154</li>
+                        </ol>
+                        <div class="callout ok">
+                            <strong>Si el simulador no da 0.0154, no siga</strong>
+                            <p>Cerca de 0.0039: entregó Fanning. Cerca de 0.0029: usó ln. Un valor muy distinto suele ser ε escrito donde iba ε/D, o unidades mezcladas. En este ejemplo el cobre está casi liso y un error de diez en la rugosidad casi no mueve <em>f</em>; en acero o hierro fundido sí lo mueve.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card mt" id="aplicacion">
+                    <h3>Comprobación antes de pasar el dato al simulador</h3>
+                    <p class="muted">Esta calculadora no reemplaza el simulador del curso. Sirve para comprobar un dato antes de digitarlo allá. Las prácticas se resuelven en el simulador, con las unidades de esa pantalla. Acepta coma o punto decimal, y notación 1.5e-6.</p>
+                    <div class="field wide" style="margin-bottom: 12px;">
+                        <div class="mode">
+                            <label><input type="radio" name="modo" value="v" checked> Entrar con velocidad</label>
+                            <label><input type="radio" name="modo" value="q"> Entrar con caudal</label>
+                        </div>
+                    </div>
+                    <div class="calc-grid">
+                        <div class="field"><label for="c-D">Diámetro interno D (m)</label><input id="c-D" type="text" inputmode="decimal" value="0.09797" spellcheck="false"></div>
+                        <div class="field"><label for="c-L">Longitud L (m)</label><input id="c-L" type="text" inputmode="decimal" value="45" spellcheck="false"></div>
+                        <div class="field"><label for="c-v">Velocidad v (m/s)</label><input id="c-v" type="text" inputmode="decimal" value="2.2" spellcheck="false"></div>
+                        <div class="field"><label for="c-Q">Caudal Q (L/min)</label><input id="c-Q" type="text" inputmode="decimal" value="1000" spellcheck="false"></div>
+                        <div class="field"><label for="c-rho">Densidad ρ (kg/m³)</label><input id="c-rho" type="text" inputmode="decimal" value="998" spellcheck="false"></div>
+                        <div class="field"><label for="c-mu">Viscosidad μ (Pa·s)</label><input id="c-mu" type="text" inputmode="decimal" value="0.001002" spellcheck="false"></div>
+                        <div class="field"><label for="c-eps">Rugosidad absoluta ε (m)</label><input id="c-eps" type="text" inputmode="decimal" value="1.5e-6" spellcheck="false"></div>
+                        <div class="field">
+                            <label for="c-mat">Material, solo llena ε</label>
+                            <select id="c-mat" onchange="aplicarMaterial()">
+                                <option value="">Elegir…</option>
+                                <option value="1.5e-6" selected>Cobre, latón, vidrio, PVC liso</option>
+                                <option value="4.6e-5">Acero comercial</option>
+                                <option value="1.5e-4">Hierro galvanizado</option>
+                                <option value="2.6e-4">Hierro fundido</option>
+                                <option value="0">Lisa ideal, ε = 0</option>
+                            </select>
+                        </div>
+                        <div class="field wide"><label for="c-C">C<sub>h</sub> de Hazen-Williams, opcional y solo si es agua</label><input id="c-C" type="text" inputmode="decimal" value="130" spellcheck="false"></div>
+                    </div>
+                    <div class="calc-actions">
+                        <button class="btn-next" type="button" onclick="calcular()">Calcular</button>
+                        <button class="btn-ghost" type="button" onclick="cargarPreset('agua')">Ejemplo del agua</button>
+                        <button class="btn-ghost" type="button" onclick="cargarPreset('crudo')">Ejemplo del crudo</button>
+                    </div>
+                    <div id="calc-out" class="calc-out" aria-live="polite"></div>
+                </div>
+            </div>
+            <div class="bottom-nav">
+                <button class="btn-prev" type="button" onclick="goTo('turbulento')">Atrás</button>
+                <button class="btn-next" type="button" onclick="goTo('hazen')">Siguiente: Hazen-Williams <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+            </div>
+        </section>
+
         <section id="hazen" class="section-container">
             <div class="section-content">
                 <h2 class="page-subtitle">Metodología de Hazen-Williams</h2>
                 <div class="grid-2">
                     <div class="card">
-                        <p>Esta metodología empírica es ampliamente utilizada en el diseño de <strong>redes de distribución de agua</strong>. Es mucho más sencilla que Darcy-Weisbach porque no requiere calcular el factor de fricción <em>f</em> ni el Reynolds.</p>
-                        <div class="formula-box" style="margin-top: 10px;">
-                            <math xmlns="http://www.w3.org/1998/Math/MathML" display="block">
-                                <mi>v</mi>
-                                <mo>=</mo>
-                                <mn>0.85</mn>
-                                <mo>&#183;</mo>
-                                <msub><mi>C</mi><mi>h</mi></msub>
-                                <mo>&#183;</mo>
-                                <msup><mi>R</mi><mn>0.63</mn></msup>
-                                <mo>&#183;</mo>
-                                <msup><mi>s</mi><mn>0.54</mn></msup>
-                            </math>
+                        <p>Es una fórmula empírica para <strong>agua</strong> en redes de distribución. No calcula <em>f</em> ni Re, porque la viscosidad del agua ya quedó absorbida en los exponentes. Por eso no sirve para crudo, glicerina, aceites ni gases, ni para agua muy fría o muy caliente.</p>
+                        <div class="formula-box">
+                            <span class="eq-num">(10)</span>
+                            <div class="eq-line"><em>v</em> = 0.849 <em>C</em><sub>h</sub> <em>R</em><sub>h</sub><sup>0.63</sup> <em>S</em><sup>0.54</sup></div>
                         </div>
-                        <p style="font-size: 0.95rem;"><strong>Restricciones de uso:</strong></p>
-                        <ul class="styled-list" style="font-size: 0.95rem;">
-                            <li><i class="fa-solid fa-triangle-exclamation"></i> <strong>Exclusivo para agua</strong> a temperatura ambiente.</li>
-                            <li><i class="fa-solid fa-triangle-exclamation"></i> Diámetros entre 2 pulgadas y 6 pies.</li>
-                            <li><i class="fa-solid fa-triangle-exclamation"></i> Velocidades inferiores a 3 m/s (10 pies/s).</li>
-                        </ul>
-                        <p style="font-size: 0.95rem; margin-top:10px;"><em>Donde <strong>R</strong> = D/4 (Radio hidráulico) y <strong>s</strong> = h<sub>L</sub>/L (Gradiente hidráulico).</em></p>
-                    </div>
-                    <div>
-                        <div class="card" style="padding: 20px;">
-                            <h3 style="margin-bottom: 15px;">Coeficientes de Hazen-Williams (C<sub>h</sub>)</h3>
-                            <table class="hw-table">
-                                <thead>
-                                    <tr>
-                                        <th>Material de la Tubería</th>
-                                        <th>C<sub>h</sub> (Nueva)</th>
-                                        <th>C<sub>h</sub> (Vieja/Usada)</th>
-                                    </tr>
-                                </thead>
-                                <tbody>
-                                    <tr><td>PVC / Plástico</td><td>150</td><td>140</td></tr>
-                                    <tr><td>Cobre / Latón</td><td>140</td><td>130</td></tr>
-                                    <tr><td>Asbesto - Cemento</td><td>140</td><td>120</td></tr>
-                                    <tr><td>Acero liso</td><td>140</td><td>100</td></tr>
-                                    <tr><td>Hierro fundido</td><td>130</td><td>90 - 100</td></tr>
-                                </tbody>
-                            </table>
+                        <p>Unidades de esta constante: <em>v</em> en m/s y <em>R</em><sub>h</sub> en m. <em>S</em> = <em>h</em><sub>L</sub>/<em>L</em>, adimensional. <em>C</em><sub>h</sub> es adimensional. El 0.85 de la versión anterior es el redondeo habitual: en el ejemplo del agua cambia <em>h</em><sub>L</sub> de 2.42 m a 2.41 m, menos que la incertidumbre de <em>C</em><sub>h</sub>.</p>
+                        <p class="muted">En sistema inglés la ecuación es otra: v = 1.318 C R<sup>0.63</sup> S<sup>0.54</sup>, con v y R en ft. No se mezclan constantes.</p>
+                        <div class="formula-box">
+                            <span class="eq-num">(11)</span>
+                            <div class="eq-line"><em>h</em><sub>L</sub> = 10.67 <em>L</em> <em>Q</em><sup>1.852</sup> / ( <em>C</em><sub>h</sub><sup>1.852</sup> <em>D</em><sup>4.87</sup> )</div>
                         </div>
-                        <div class="image-placeholder" style="min-height: 150px; margin-top: 20px;">
-                                                    </div>
+                        <p>Esta forma ya está despejada para tubería circular llena y corresponde a la constante 0.849. <strong>Q va en m³/s</strong>, D y L en m, h<sub>L</sub> en m. Si el caudal está en L/min, primero se divide entre 60 000. El 1.852 es 1/0.54; el 4.87 viene de 2.63/0.54.</p>
+                        <p>Para despejar a mano desde la forma de velocidad, con el redondeo 0.85:</p>
+                        <div class="formula-box">
+                            <div class="eq-line"><em>h</em><sub>L</sub> = <em>L</em> [ <em>v</em> / (0.85 <em>C</em><sub>h</sub> <em>R</em><sub>h</sub><sup>0.63</sup>) ]<sup>1/0.54</sup></div>
+                        </div>
                     </div>
+                    <div class="stack">
+                        <div class="card">
+                            <h3>Cuándo sí y cuándo no</h3>
+                            <ul class="steps" style="list-style: disc; padding-left: 18px;">
+                                <li style="padding-left: 0; margin-left: 8px;">Solo agua, aproximadamente entre 5 °C y 25 °C. La calibración original está cerca de 15 °C.</li>
+                                <li style="padding-left: 0;">Solo flujo turbulento. No tiene rama laminar.</li>
+                                <li style="padding-left: 0;">Diámetros tradicionales: de unas 2 pulgadas (50 mm) a unos 6 pies (1.8 m).</li>
+                                <li style="padding-left: 0;">Velocidades tradicionales: por debajo de unos 3 m/s.</li>
+                                <li style="padding-left: 0;"><em>R</em><sub>h</sub> = A/P. Solo en tubería circular llena <em>R</em><sub>h</sub> = D/4.</li>
+                            </ul>
+                            <div class="callout warn">
+                                <strong>C<sub>h</sub> no es una rugosidad</strong>
+                                <p>Un C<sub>h</sub> alto es una pared lisa y da menos pérdida. No existe una conversión exacta entre C<sub>h</sub> y ε. Elegir un C<sub>h</sub> bajo es una decisión de diseño, no una propiedad medida del tubo nuevo.</p>
+                            </div>
+                        </div>
+                        <div class="card">
+                            <h3>Coeficientes típicos de diseño</h3>
+                            <div class="table-wrap">
+                                <table>
+                                    <thead><tr><th>Material</th><th class="num">C<sub>h</sub> nuevo</th><th class="num">C<sub>h</sub> usado</th></tr></thead>
+                                    <tbody>
+                                        <tr><td>PVC / plástico</td><td class="num">150</td><td class="num">140–150</td></tr>
+                                        <tr><td>Cobre / latón</td><td class="num">130–140</td><td class="num">130</td></tr>
+                                        <tr><td>Asbesto-cemento, en desuso</td><td class="num">140</td><td class="num">120</td></tr>
+                                        <tr><td>Acero liso</td><td class="num">140</td><td class="num">100</td></tr>
+                                        <tr><td>Hierro fundido</td><td class="num">130</td><td class="num">90–100</td></tr>
+                                    </tbody>
+                                    <caption>Valores de diseño, no constantes físicas. El hierro muy tuberculado puede bajar de 80. Para tubo de cobre el valor de cálculo usual en estos problemas es 130; 140 es tubo nuevo muy liso.</caption>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="callout info mt">
+                    <strong>Por qué el exponente no es 2</strong>
+                    <p>En Darcy, h<sub>L</sub> crece con v² solo si f se deja constante. En turbulento f baja un poco al subir Re. El exponente 1.85 de Hazen-Williams es un ajuste de ese efecto para agua, dentro de un rango estrecho. No es una ley para otros fluidos.</p>
                 </div>
             </div>
             <div class="bottom-nav">
-                <button class="btn-next" onclick="goTo('ejemplo1')">Siguiente: Ejemplos de Aplicación <i class="fa-solid fa-arrow-right"></i></button>
+                <button class="btn-prev" type="button" onclick="goTo('haaland')">Atrás</button>
+                <button class="btn-next" type="button" onclick="goTo('ejemplo1')">Siguiente: ejemplo del crudo <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
             </div>
         </section>
 
-        <!-- SECCIÓN 6: Ejemplo Darcy -->
         <section id="ejemplo1" class="section-container">
             <div class="section-content">
-                <h2 class="page-subtitle">Ejemplo 1: Darcy-Weisbach (Crudo)</h2>
+                <h2 class="page-subtitle">Ejemplo 1. Crudo en laminar</h2>
                 <div class="card">
-                    <p><strong>Planteamiento:</strong> Por una tubería nueva de acero de 1 pulgada fluye petróleo crudo a 20°C, descendiendo 60 m verticalmente a una velocidad de 0.64 m/s. (Gravedad Específica G = 0.86, viscosidad dinámica μ = 0.012 Pa·s, D = 0.0243 m). <strong>Calcule la diferencia de presión entre arriba y abajo.</strong></p>
-                    
-                    <div class="grid-2" style="margin-top: 20px;">
+                    <p>Por una tubería de acero de 1 pulgada, diámetro interno D = 0.0243 m, desciende petróleo crudo a 20 °C. El tramo vertical mide 60 m y la velocidad es 0.64 m/s. Gravedad específica 0.86, μ = 0.012 Pa·s. Calcule la diferencia de presión entre arriba y abajo.</p>
+                    <p class="muted">D = 0.0243 m es el diámetro interno, próximo al de 1 in cédula 80, no 25.4 mm. El enunciado ya lo da. Que la tubería sea nueva no se usa: en laminar la rugosidad no entra.</p>
+                    <div class="grid-2 mt">
                         <div>
-                            <h4>1. Verificación del Régimen (Reynolds)</h4>
-                            <p style="background: #f1f5f9; padding: 10px; border-radius: 8px;">Re = (860 kg/m³ · 0.64 m/s · 0.0243 m) / 0.012 Pa·s = <strong>1114.56</strong>.<br>Como Re &lt; 2000, el flujo es <strong>Laminar</strong>.</p>
-                            
-                            <h4>2. Factor de fricción y Pérdidas (h<sub>L</sub>)</h4>
-                            <p style="background: #f1f5f9; padding: 10px; border-radius: 8px;">f = 64 / 1114.56 = <strong>0.0574</strong><br>
-                            h<sub>L</sub> = 0.0574 · (60m / 0.0243m) · (0.64² / 19.62) = <strong>2.96 m</strong></p>
+                            <h4>1. Régimen</h4>
+                            <p>ρ = 0.86 × 1000 = 860 kg/m³.</p>
+                            <p>Re = (860 × 0.64 × 0.0243) / 0.012 = <strong>1114.6</strong>.</p>
+                            <p>Re &lt; 2000: laminar. No se abre el diagrama de Moody ni el simulador de Haaland.</p>
+                            <h4>2. Pérdida primaria</h4>
+                            <p>f = 64 / 1114.6 = <strong>0.0574</strong>.</p>
+                            <p>v²/(2g) = 0.64² / 19.62 = 0.02088 m.</p>
+                            <p>L/D = 60 / 0.0243 = 2469.</p>
+                            <p>h<sub>L</sub> = 0.0574 × 2469 × 0.02088 = <strong>2.96 m de crudo</strong>.</p>
+                            <p class="muted">La forma (5) da el mismo 2.96 m. No son dos pérdidas distintas.</p>
                         </div>
                         <div>
-                            <h4>3. Ecuación de Energía</h4>
-                            <div class="formula-box" style="margin: 5px 0;">
-                                <math xmlns="http://www.w3.org/1998/Math/MathML">
-                                    <mfrac><msub><mi>p</mi><mi>A</mi></msub><mi>γ</mi></mfrac>
-                                    <mo>+</mo>
-                                    <msub><mi>z</mi><mi>A</mi></msub>
-                                    <mo>-</mo>
-                                    <msub><mi>h</mi><mi>L</mi></msub>
-                                    <mo>=</mo>
-                                    <mfrac><msub><mi>p</mi><mi>B</mi></msub><mi>γ</mi></mfrac>
-                                    <mo>+</mo>
-                                    <msub><mi>z</mi><mi>B</mi></msub>
-                                </math>
+                            <h4>3. Presión, que no es h<sub>L</sub></h4>
+                            <p>El diámetro es constante, así que las cargas de velocidad se cancelan. No hay bomba ni pérdidas localizadas en el enunciado. Arriba es 1 y abajo es 2; z<sub>1</sub> − z<sub>2</sub> = 60 m.</p>
+                            <div class="formula-box">
+                                <div class="eq-line"><em>p</em><sub>2</sub> − <em>p</em><sub>1</sub> = γ (z<sub>1</sub> − z<sub>2</sub> − h<sub>L</sub>)</div>
                             </div>
-                            <p>Despejando: p<sub>A</sub> - p<sub>B</sub> = γ · [h<sub>L</sub> + z<sub>B</sub> - z<sub>A</sub>]</p>
-                            <p>p<sub>A</sub> - p<sub>B</sub> = (0.86 · 9810 N/m³) · [2.96 m - 60 m]</p>
-                            <h4 style="color: var(--primary); font-size: 1.4rem;">ΔP = - 481.2 kPa</h4>
-                            <p style="font-size: 0.9rem;">(El crudo gana presión al descender, superando las pérdidas).</p>
+                            <p>γ = 860 × 9.81 = 8437 N/m³.</p>
+                            <p>Ganancia por el descenso: γ × 60 m = <strong>506.2 kPa</strong>.</p>
+                            <p>Pérdida por fricción: γ × 2.96 m = <strong>25.0 kPa</strong>.</p>
+                            <p>Presión de abajo menos presión de arriba: 506.2 − 25.0 = <strong>481.2 kPa</strong>.</p>
+                            <div class="callout ok">
+                                <strong>La presión aumenta 481.2 kPa al bajar</strong>
+                                <p>Si se define Δp = p<sub>arriba</sub> − p<sub>abajo</sub>, el número es −481.2 kPa. El signo negativo no es la pérdida. La pérdida por fricción es 25.0 kPa, o 2.96 m de crudo. El crudo gana presión porque el desnivel vence, de sobra, a la fricción.</p>
+                            </div>
                         </div>
                     </div>
                 </div>
             </div>
             <div class="bottom-nav">
-                <button class="btn-next" onclick="goTo('ejemplo2')">Siguiente: Ejemplo Hazen-Williams <i class="fa-solid fa-arrow-right"></i></button>
+                <button class="btn-prev" type="button" onclick="goTo('hazen')">Atrás</button>
+                <button class="btn-next" type="button" onclick="goTo('ejemplo2')">Siguiente: ejemplo del agua <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
             </div>
         </section>
 
-        <!-- SECCIÓN 7: Ejemplo Hazen -->
         <section id="ejemplo2" class="section-container">
             <div class="section-content">
-                <h2 class="page-subtitle">Ejemplo 2: Hazen-Williams vs Swamee-Jain</h2>
+                <h2 class="page-subtitle">Ejemplo 2. Agua: Haaland, Colebrook y Hazen-Williams</h2>
                 <div class="card">
-                    <p><strong>Planteamiento:</strong> Calcule la pérdida de energía de <strong>agua</strong> fluyendo por 45 m de tubería de cobre tipo K de 4 pulgadas, a razón de 1000 L/min. (v = 2.2 m/s, Diámetro interno = 0.09797 m).</p>
-                    
-                    <div class="grid-2" style="margin-top: 20px;">
-                        <div style="border-right: 1px solid #e2e8f0; padding-right: 20px;">
-                            <h3 style="color: #0f172a;"><i class="fa-solid fa-calculator" style="color: var(--primary);"></i> Método Exacto (Swamee-Jain)</h3>
-                            <ul class="styled-list" style="margin-top: 10px;">
-                                <li>Re = 212,366 (Turbulento)</li>
-                                <li>Rugosidad (k) = 1.5x10⁻⁵</li>
-                                <li>f calculado = 0.0155</li>
-                                <li><strong>h<sub>L</sub> = 1.75 m</strong></li>
-                            </ul>
-                            <div class="image-placeholder" style="min-height: 100px; margin-top: 10px;">
-                                                            </div>
+                    <p>Calcule la pérdida de energía del agua que fluye por 45 m de tubería de cobre tipo K de 4 pulgadas, a 1000 L/min. Diámetro interno 0.09797 m (3.857 in). El enunciado usa v = 2.2 m/s.</p>
+                    <p class="muted">El caudal exacto da v = Q/A = 2.21 m/s. Se mantiene 2.2 m/s para que las cuentas se puedan repetir. ε del cobre estirado es 1.5×10⁻⁶ m, así que ε/D = 1.53×10⁻⁵. El valor 1.5×10⁻⁵ que aparecía como “rugosidad k” era esa relativa, redondeada, no la absoluta.</p>
+                    <div class="grid-2 mt">
+                        <div>
+                            <h4>Datos que viajan al simulador</h4>
+                            <dl class="defs">
+                                <dt>Re</dt><dd>212366, con ν = vD/Re = 1.015×10⁻⁶ m²/s. A 20 °C, ν = 1.004×10⁻⁶ m²/s y Re ≈ 215000; f no cambia en la cuarta cifra.</dd>
+                                <dt>ε</dt><dd>1.5×10⁻⁶ m, o 0.0015 mm, si la casilla pide absoluta.</dd>
+                                <dt>ε/D</dt><dd>1.5×10⁻⁵ si la casilla pide relativa.</dd>
+                                <dt>f esperado</dt><dd>0.0154, Darcy. Si sale 0.0039, es Fanning.</dd>
+                            </dl>
+                            <h4>Haaland, ya sustituido</h4>
+                            <p>Con Re = 212366 y ε/D = 1.5×10⁻⁵, la sección anterior da f = 0.0154. Una sola sustitución de esa semilla en Colebrook da f = 0.0156. Swamee-Jain da f = 0.0155.</p>
+                            <p>v²/(2g) = 4.84 / 19.62 = 0.2467 m. L/D = 459.3.</p>
+                            <p>h<sub>L</sub> = f × 459.3 × 0.2467.</p>
                         </div>
                         <div>
-                            <h3 style="color: #0f172a;"><i class="fa-solid fa-faucet-drip" style="color: var(--accent);"></i> Método Hazen-Williams</h3>
-                            <p style="margin-top: 10px;">Tubos de cobre: <strong>C<sub>h</sub> = 130</strong>. Radio hidráulico R = D/4 = 0.0245 m. Despejando h<sub>L</sub> de la ecuación:</p>
-                            <div class="formula-box" style="margin: 10px 0;">
-                                <math xmlns="http://www.w3.org/1998/Math/MathML">
-                                    <msub><mi>h</mi><mi>L</mi></msub>
-                                    <mo>=</mo>
-                                    <mi>L</mi>
-                                    <msup>
-                                        <mrow>
-                                            <mo>[</mo>
-                                            <mfrac>
-                                                <mi>v</mi>
-                                                <mrow><mn>0.85</mn><mo>&#183;</mo><msub><mi>C</mi><mi>h</mi></msub><mo>&#183;</mo><msup><mi>R</mi><mn>0.63</mn></msup></mrow>
-                                            </mfrac>
-                                            <mo>]</mo>
-                                        </mrow>
-                                        <mrow><mn>1</mn><mo>/</mo><mn>0.54</mn></mrow>
-                                    </msup>
-                                </math>
-                            </div>
-                            <p>h<sub>L</sub> = 45 · [ 2.2 / (0.85 · 130 · 0.0245^0.63) ] ^(1/0.54)</p>
-                            <h4 style="color: var(--accent); font-size: 1.4rem;">h<sub>L</sub> = 2.41 m</h4>
-                            <p style="font-size: 0.9rem; margin-top: 5px;"><em>Nota: Hay una diferencia conservadora respecto al cálculo exacto.</em></p>
+                            <h4>Hazen-Williams, con C<sub>h</sub> = 130</h4>
+                            <p>C<sub>h</sub> = 130 es el valor de diseño usual del cobre, no el 140 del tubo nuevo de la tabla. R<sub>h</sub> = D/4 = 0.0245 m.</p>
+                            <p>R<sub>h</sub><sup>0.63</sup> = 0.0966.</p>
+                            <p>0.85 × 130 × 0.0966 = 10.68.</p>
+                            <p>2.2 / 10.68 = 0.206.</p>
+                            <p>0.206<sup>1/0.54</sup> = 0.0536.</p>
+                            <p>h<sub>L</sub> = 45 × 0.0536 = <strong>2.41 m</strong>.</p>
+                            <p class="muted">Con 0.849 el resultado es 2.42 m. No es la diferencia que importa.</p>
                         </div>
                     </div>
+                    <div class="table-wrap mt">
+                        <table>
+                            <thead>
+                                <tr><th>Método</th><th>Qué es</th><th class="num">f</th><th class="num">h<sub>L</sub> (m)</th></tr>
+                            </thead>
+                            <tbody>
+                                <tr><td>Colebrook-White</td><td>Referencia implícita del diagrama</td><td class="num">0.0156</td><td class="num">1.77</td></tr>
+                                <tr><td>Haaland</td><td>Explícita. Es la del simulador</td><td class="num">0.0154</td><td class="num">1.75</td></tr>
+                                <tr><td>Swamee-Jain</td><td>Explícita. No es el método exacto</td><td class="num">0.0155</td><td class="num">1.76</td></tr>
+                                <tr><td>Hazen-Williams, C<sub>h</sub> = 130</td><td>Empírica, solo agua</td><td class="num">—</td><td class="num">2.41</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="cmp" aria-hidden="true">
+                        <div class="cmp-row"><span>Colebrook</span><div class="track"><div class="fill ref" style="width:73.4%"></div></div><b>1.77</b></div>
+                        <div class="cmp-row"><span>Haaland</span><div class="track"><div class="fill" style="width:72.6%"></div></div><b>1.75</b></div>
+                        <div class="cmp-row"><span>Swamee-Jain</span><div class="track"><div class="fill" style="width:73.0%"></div></div><b>1.76</b></div>
+                        <div class="cmp-row"><span>Hazen-Williams</span><div class="track"><div class="fill hw" style="width:100%"></div></div><b>2.41</b></div>
+                    </div>
+                    <div class="callout warn mt">
+                        <strong>2.41 m no es “el cálculo exacto más un margen”</strong>
+                        <p>Haaland, Swamee-Jain y Colebrook coinciden: 1.75 m a 1.77 m. La diferencia de Haaland frente a Colebrook es del orden del 1 % en este punto. Hazen-Williams con C<sub>h</sub> = 130 da 2.41 m, un 38 % más. Eso no es una holgura del método. Con C<sub>h</sub> = 150 el resultado baja a unos 1.85 m, cerca de Darcy. Aquí el cobre se comporta casi como tubo liso, y C<sub>h</sub> = 130 lo penaliza. C<sub>h</sub> se elige; no se deduce de ε.</p>
+                    </div>
                 </div>
             </div>
             <div class="bottom-nav">
-                <button class="btn-next" onclick="goTo('ejercicios')">Siguiente: Ejercicios <i class="fa-solid fa-arrow-right"></i></button>
+                <button class="btn-prev" type="button" onclick="goTo('ejemplo1')">Atrás</button>
+                <button class="btn-next" type="button" onclick="goTo('ejercicios')">Siguiente: prácticas del simulador <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
             </div>
         </section>
 
-        <!-- SECCIÓN 8: Ejercicios -->
         <section id="ejercicios" class="section-container">
             <div class="section-content">
-                <h2 class="page-subtitle">Ejercicios Propuestos</h2>
-                <div class="grid-2">
-                    <div class="card" style="border-left: 5px solid var(--primary);">
-                        <h3 style="margin-bottom: 10px;">Ejercicio 1 (Viscosos)</h3>
-                        <p>Determine la pérdida de energía (en m) que se produce cuando fluyen <strong>3 m/s</strong> de glicerina (Gravedad específica = 1.25, μ = 1.2 Pa·s) entre dos puntos de una tubería de 4 cm de diámetro interior separados por 10 m de longitud.</p>
-                    </div>
-                    <div class="card" style="border-left: 5px solid var(--primary-light);">
-                        <h3 style="margin-bottom: 10px;">Ejercicio 2 (Potencia)</h3>
-                        <p>Según el ejercicio anterior, ¿cuál sería la potencia, en kW, que debería entregar una bomba a ese fluido en esas condiciones? Suponga que la tubería es horizontal y abierta a la atmósfera.</p>
-                    </div>
-                    <div class="card" style="border-left: 5px solid #0f172a;">
-                        <h3 style="margin-bottom: 10px;">Ejercicio 3 (Redes de Agua)</h3>
-                        <p>Ahora suponga que no es glicerina, sino <strong>agua a 20°C</strong> con la misma velocidad (3 m/s) y dimensiones. Asuma tubería de cobre vieja (C<sub>h</sub> = 130 o rugosidad de 1.5x10⁻⁶ m). Calcule las pérdidas de energía comparando Darcy vs Hazen-Williams.</p>
-                    </div>
+                <div class="lab-top">
+                    <h2 class="page-subtitle">Prácticas con el simulador</h2>
+                    <a class="sim-link" href="calculadora-perdidas-primarias.html" target="_blank" rel="noopener">Abrir simulador</a>
+                </div>
+                <p>Estas prácticas se resuelven en la calculadora de la sesión, no en la comprobación de esta página. El simulador entrega el número; usted decide si ese número se usa. Los dos archivos tienen que estar en la misma carpeta. g = 9.81 m/s². h<sub>L</sub> queda en metros del fluido.</p>
+                <div class="callout info">
+                    <strong>Cómo se digita</strong>
+                    <p>D va en la unidad que marque la casilla. Si está en mm, 4 cm se escribe 40, no 0.04. ε va en mm: 1.5×10⁻⁶ m es 0.0015 mm. No escriba ε/D en esa casilla. Primero lea el régimen. Si es laminar, no anote el f de Haaland.</p>
+                </div>
+                <div class="stack-labs">
+                    <article class="card ex alt">
+                        <h3>1. Glicerina: Haaland no aplica</h3>
+                        <p>Fluye glicerina a 3 m/s por 10 m de tubería de 4 cm de diámetro interno. Gravedad específica 1.25, μ = 1.2 Pa·s. Halle la pérdida primaria.</p>
+                        <table class="lab-table">
+                            <tr><th>Casilla</th><th>Digite</th></tr>
+                            <tr><td>L</td><td>10 m</td></tr>
+                            <tr><td>D</td><td>40 mm</td></tr>
+                            <tr><td>Modo</td><td>Velocidad, 3 m/s</td></tr>
+                            <tr><td>ρ y μ</td><td>1250 kg/m³ y 1.2 Pa·s</td></tr>
+                            <tr><td>ε</td><td>Cualquier valor en mm. Cambiarlo no debe mover h<sub>L</sub>.</td></tr>
+                        </table>
+                        <ul class="ask">
+                            <li>Anote régimen, Re, f y h<sub>L</sub>.</li>
+                            <li>¿Por qué el aviso impide usar Haaland?</li>
+                        </ul>
+                        <a class="sim-link" href="calculadora-perdidas-primarias.html?ejercicio=1" target="_blank" rel="noopener">Abrir práctica 1</a>
+                    </article>
+                    <article class="card ex">
+                        <h3>2. Potencia, con la misma glicerina</h3>
+                        <p>La tubería es horizontal, de diámetro constante y está abierta a la atmósfera en los dos extremos. La bomba solo repone la pérdida primaria. No vuelva a calcular Re.</p>
+                        <table class="lab-table">
+                            <tr><th>Qué leer</th><th>Dónde</th></tr>
+                            <tr><td>h<sub>L</sub> de la práctica 1</td><td>Tarjeta de f = 64/Re</td></tr>
+                            <tr><td>Potencia</td><td>Línea “Potencia solo para h<sub>L</sub>”</td></tr>
+                            <tr><td>Caudal</td><td>Tarjeta de caudal, para comprobar Q = vπD²/4</td></tr>
+                        </table>
+                        <ul class="ask">
+                            <li>Escriba el supuesto: h<sub>bomba</sub> = h<sub>L</sub>. P = γQh<sub>L</sub>.</li>
+                            <li>¿Qué habría que sumar si el chorro de salida se contabilizara aparte?</li>
+                        </ul>
+                        <a class="sim-link" href="calculadora-perdidas-primarias.html?ejercicio=2" target="_blank" rel="noopener">Abrir práctica 2</a>
+                    </article>
+                    <article class="card ex dark">
+                        <h3>3. El mismo tubo, ahora con agua</h3>
+                        <p>Misma geometría y velocidad que la práctica 1, con agua a 20 °C. Compare Haaland con Hazen-Williams, C<sub>h</sub> = 130, y diga cuál usaría para diseñar.</p>
+                        <table class="lab-table">
+                            <tr><th>Casilla</th><th>Digite</th></tr>
+                            <tr><td>L y D</td><td>10 m y 40 mm</td></tr>
+                            <tr><td>v</td><td>3 m/s</td></tr>
+                            <tr><td>ρ y μ</td><td>998 kg/m³ y 0.001002 Pa·s</td></tr>
+                            <tr><td>ε</td><td>0.0015 mm, no 1.5×10⁻⁶ en esa casilla</td></tr>
+                            <tr><td>C<sub>h</sub></td><td>130. Si lo deja vacío, Hazen-Williams no aparece.</td></tr>
+                        </table>
+                        <ul class="ask">
+                            <li>Anote régimen, ε/D, f de Haaland y los dos h<sub>L</sub>.</li>
+                            <li>Lea el aviso de rango. D = 4 cm está bajo 2 in y v = 3 m/s está en el límite.</li>
+                        </ul>
+                        <a class="sim-link" href="calculadora-perdidas-primarias.html?ejercicio=3" target="_blank" rel="noopener">Abrir práctica 3</a>
+                    </article>
+                    <article class="card ex amber">
+                        <h3>4. Acero: la casilla pide milímetros</h3>
+                        <p>Agua a 20 °C fluye a 1.8 m/s por 80 m de acero comercial, ε = 4.6×10⁻⁵ m, diámetro interno 10 cm. Este caso sí es de Haaland, y la rugosidad sí pesa.</p>
+                        <table class="lab-table">
+                            <tr><th>Casilla</th><th>Digite</th><th>No digite</th></tr>
+                            <tr><td>D</td><td>100 mm</td><td>0.10 si la unidad sigue en mm</td></tr>
+                            <tr><td>ε</td><td>0.046 mm</td><td>4.6×10⁻⁵, ni 4.6×10⁻⁴</td></tr>
+                            <tr><td>v, ρ, μ</td><td>1.8 m/s, 998, 0.001002</td><td>C<sub>h</sub>: esta práctica no lo usa</td></tr>
+                        </table>
+                        <ul class="ask">
+                            <li>Antes de anotar f, confirme que el simulador muestra ε/D = 4.6×10⁻⁴.</li>
+                            <li>Anote Re, f de Haaland y h<sub>L</sub>.</li>
+                        </ul>
+                        <a class="sim-link" href="calculadora-perdidas-primarias.html?ejercicio=4" target="_blank" rel="noopener">Abrir práctica 4</a>
+                    </article>
+                    <article class="card ex">
+                        <h3>5. Crudo: el simulador no da el Δp del ejemplo</h3>
+                        <p>Petróleo, SG = 0.86, μ = 0.012 Pa·s, baja 60 m por tubería de D = 0.0243 m a 0.64 m/s. El ejemplo del capítulo pide la diferencia de presión entre arriba y abajo. El simulador solo da la fricción.</p>
+                        <table class="lab-table">
+                            <tr><th>Casilla</th><th>Digite</th></tr>
+                            <tr><td>L y D</td><td>60 m y 24.3 mm</td></tr>
+                            <tr><td>v</td><td>0.64 m/s</td></tr>
+                            <tr><td>ρ y μ</td><td>860 kg/m³ y 0.012 Pa·s</td></tr>
+                            <tr><td>ε</td><td>0, o cualquier valor en mm. En laminar no entra.</td></tr>
+                        </table>
+                        <ul class="ask">
+                            <li>Anote h<sub>L</sub> y Δp por fricción.</li>
+                            <li>Con la ecuación de energía, calcule p<sub>abajo</sub> − p<sub>arriba</sub> = γ(60 − h<sub>L</sub>). No reporte el Δp<sub>f</sub> del simulador como si fuera esa diferencia.</li>
+                        </ul>
+                        <a class="sim-link" href="calculadora-perdidas-primarias.html?ejercicio=5" target="_blank" rel="noopener">Abrir práctica 5</a>
+                    </article>
                 </div>
             </div>
             <div class="bottom-nav">
-                <button class="btn-next" onclick="goTo('biblio')">Siguiente: Bibliografía <i class="fa-solid fa-arrow-right"></i></button>
+                <button class="btn-prev" type="button" onclick="goTo('ejemplo2')">Atrás</button>
+                <button class="btn-next" type="button" onclick="goTo('biblio')">Siguiente: bibliografía <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
             </div>
         </section>
 
-        <!-- SECCIÓN 9: Bibliografía -->
         <section id="biblio" class="section-container">
-            <div class="section-content" style="text-align: center; display: flex; flex-direction: column; justify-content: center; height: 100%;">
-                <h2 class="page-title">Refuerza tu Conocimiento</h2>
-                <p style="font-size: 1.3rem; margin-bottom: 30px;">Domina el cálculo de pérdidas de energía primarias viendo la explicación detallada en mi canal de YouTube.</p>
-                
-                <a href="https://youtube.com/playlist?list=PLwIovOH78wWn8GhIk5NEdafIRXXW5Nlni&si=fHVZ8_UYlhydriRU" target="_blank" class="youtube-btn" style="margin: 0 auto;">
-                    <i class="fa-brands fa-youtube" style="font-size: 1.5rem;"></i> Ver Playlist Completa: "Fluidos"
-                </a>
-
-                <div class="card" style="max-width: 800px; margin: 40px auto 0; text-align: left;">
-                    <h3 style="margin-bottom: 15px; border-bottom: 2px solid #e2e8f0; padding-bottom: 10px;">Bibliografía de Referencia</h3>
-                    <ul class="styled-list">
-                        <li><i class="fa-solid fa-book"></i> <strong>Sandoval, Juan.</strong> <em>Mecánica de fluidos</em>, Fundación Univ. de América. Cap. 9.</li>
-                        <li><i class="fa-solid fa-book"></i> <strong>Mott, Robert (2006).</strong> <em>Mecánica de fluidos</em> (6ª edición). Pearson Educación.</li>
-                        <li><i class="fa-solid fa-book"></i> <strong>Cengel, Y. & Cimbala, J. (2006).</strong> <em>Mecánica de Fluidos. Fundamentos y aplicaciones</em>. McGraw-Hill.</li>
-                        <li><i class="fa-solid fa-video"></i> <strong>Videos:</strong> "Ejercicio de pérdida de carga primaria laminar" y "Ecuaciones pérdidas en régimen laminar" (Sandoval, 2015).</li>
+            <div class="section-content" style="padding-top: 12px;">
+                <h2 class="page-title" style="text-align: center;">Refuerza el procedimiento</h2>
+                <p style="text-align: center; font-size: 1.15rem; max-width: 720px; margin: 0 auto 22px;">El video recorre el cálculo de la pérdida primaria. La ecuación que se digita en el simulador es la de Haaland, sección correspondiente de esta página, y solo después de clasificar el régimen.</p>
+                <p style="text-align: center;">
+                    <a class="yt" href="https://youtube.com/playlist?list=PLwIovOH78wWn8GhIk5NEdafIRXXW5Nlni&amp;si=fHVZ8_UYlhydriRU" target="_blank" rel="noopener">
+                        <svg class="ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M10 8.5v7l6-3.5-6-3.5z"/><rect x="3" y="6" width="18" height="12" rx="3" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+                        Ver la playlist “Fluidos”
+                    </a>
+                </p>
+                <div class="card biblio" style="max-width: 860px; margin: 28px auto 0;">
+                    <h3>Bibliografía</h3>
+                    <ul>
+                        <li><strong>Sandoval, J. A.</strong> <em>Mecánica de fluidos</em>. Fundación Universidad de América. Capítulo 9.</li>
+                        <li><strong>Mott, R. L.</strong> (2006). <em>Mecánica de fluidos</em> (6.ª ed.). Pearson Educación. Criterio de régimen 2000/4000 y factor de Darcy.</li>
+                        <li><strong>Çengel, Y. y Cimbala, J.</strong> (2006). <em>Mecánica de fluidos. Fundamentos y aplicaciones</em>. McGraw-Hill. El límite laminar de ese texto es 2300.</li>
+                        <li><strong>Colebrook, C. F.</strong> (1939). Turbulent flow in pipes, with particular reference to the transition region between the smooth and rough pipe laws. <em>Journal of the Institution of Civil Engineers</em>, 11(4), 133–156. Ecuación (7).</li>
+                        <li><strong>Swamee, P. K. y Jain, A. K.</strong> (1976). Explicit equations for pipe-flow problems. <em>Journal of the Hydraulics Division, ASCE</em>, 102(5), 657–664. Ecuación (8).</li>
+                        <li><strong>Haaland, S. E.</strong> (1983). Simple and explicit formulas for the friction factor in turbulent pipe flow. <em>Journal of Fluids Engineering</em>, 105(1), 89–90. Ecuación (9), la del simulador.</li>
+                        <li><strong>Videos del curso:</strong> “Ejercicio de pérdida de carga primaria laminar” y “Ecuaciones pérdidas en régimen laminar” (Sandoval, 2015).</li>
                     </ul>
                 </div>
             </div>
+            <div class="bottom-nav">
+                <button class="btn-prev" type="button" onclick="goTo('ejercicios')">Atrás</button>
+                <button class="btn-next" type="button" onclick="goTo('portada')">Volver a la portada</button>
+            </div>
         </section>
-
     </main>
 
     <script>
-        const sections = ['portada', 'intro', 'laminar', 'turbulento', 'hazen', 'ejemplo1', 'ejemplo2', 'ejercicios', 'biblio'];
-        
+        const sections = ["portada", "intro", "laminar", "turbulento", "haaland", "hazen", "ejemplo1", "ejemplo2", "ejercicios", "biblio"];
+        const G = 9.81;
+
         function toggleMenu() {
-            const sidebar = document.getElementById('sidebar');
-            const mainContent = document.getElementById('main-content');
-            
-            sidebar.classList.toggle('hidden');
-            mainContent.classList.toggle('expanded');
+            const sidebar = document.getElementById("sidebar");
+            const main = document.getElementById("main-content");
+            if (window.innerWidth <= 992) {
+                sidebar.classList.remove("hidden");
+                main.classList.remove("expanded");
+                sidebar.classList.toggle("mobile-open");
+            } else {
+                sidebar.classList.remove("mobile-open");
+                sidebar.classList.toggle("hidden");
+                main.classList.toggle("expanded");
+            }
         }
 
         function goTo(sectionId) {
-            // Ocultar todas las secciones
             sections.forEach(id => {
-                document.getElementById(id).classList.remove('active');
-                document.getElementById('link-' + id).classList.remove('active');
+                document.getElementById(id).classList.remove("active");
+                const link = document.getElementById("link-" + id);
+                if (link) link.classList.remove("active");
             });
-
-            // Mostrar la seleccionada
-            document.getElementById(sectionId).classList.add('active');
-            document.getElementById('link-' + sectionId).classList.add('active');
-
-            // En móviles, ocultar menú automáticamente tras hacer clic
-            if(window.innerWidth <= 992) {
-                document.getElementById('sidebar').classList.add('hidden');
+            const section = document.getElementById(sectionId);
+            section.classList.add("active");
+            const link = document.getElementById("link-" + sectionId);
+            if (link) link.classList.add("active");
+            section.scrollTop = 0;
+            const i = sections.indexOf(sectionId);
+            document.getElementById("step-label").textContent = (i + 1) + " / " + sections.length;
+            if (window.innerWidth <= 992) {
+                document.getElementById("sidebar").classList.remove("mobile-open");
             }
-            
-            // Hacer scroll hacia arriba dentro del contenedor
-            document.getElementById(sectionId).scrollTop = 0;
         }
 
-        // Inicializar estado del menú en pantallas pequeñas
-        window.onload = function() {
-            if(window.innerWidth <= 992) {
-                document.getElementById('sidebar').classList.add('hidden');
+        function copiarTexto(id, btn) {
+            const text = document.getElementById(id).innerText
+                .replace(/^Forma para programar\s*/i, "")
+                .replace(/Excel\s*/i, "")
+                .replace(/Python\s*/i, "")
+                .trim();
+            const done = () => {
+                const old = btn.textContent;
+                btn.textContent = "Copiado";
+                setTimeout(() => { btn.textContent = old; }, 1200);
+            };
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(text).then(done).catch(() => seleccionar(id));
+            } else {
+                seleccionar(id);
             }
-        };
+            function seleccionar(elId) {
+                const range = document.createRange();
+                range.selectNodeContents(document.getElementById(elId));
+                const sel = window.getSelection();
+                sel.removeAllRanges();
+                sel.addRange(range);
+                try { document.execCommand("copy"); done(); } catch (e) {}
+            }
+        }
+
+        function num(id) {
+            const raw = document.getElementById(id).value.trim().replace(/\s/g, "").replace(",", ".");
+            if (raw === "") return NaN;
+            const v = Number(raw);
+            return Number.isFinite(v) ? v : NaN;
+        }
+
+        function modo() {
+            const checked = document.querySelector('input[name="modo"]:checked');
+            return checked ? checked.value : "v";
+        }
+
+        function aplicarMaterial() {
+            const sel = document.getElementById("c-mat");
+            if (sel.value !== "") document.getElementById("c-eps").value = sel.value;
+        }
+
+        function cargarPreset(nombre) {
+            const presets = {
+                agua: { D: "0.09797", L: "45", v: "2.2", Q: "1000", rho: "998", mu: "0.001002", eps: "1.5e-6", C: "130", modo: "v" },
+                crudo: { D: "0.0243", L: "60", v: "0.64", Q: "", rho: "860", mu: "0.012", eps: "4.6e-5", C: "", modo: "v" },
+                glicerina: { D: "0.04", L: "10", v: "3", Q: "", rho: "1250", mu: "1.2", eps: "1.5e-6", C: "", modo: "v" },
+                acero: { D: "0.10", L: "80", v: "1.8", Q: "", rho: "998", mu: "0.001002", eps: "4.6e-5", C: "", modo: "v" }
+            };
+            const p = presets[nombre];
+            if (!p) return;
+            document.getElementById("c-D").value = p.D;
+            document.getElementById("c-L").value = p.L;
+            document.getElementById("c-v").value = p.v;
+            document.getElementById("c-Q").value = p.Q;
+            document.getElementById("c-rho").value = p.rho;
+            document.getElementById("c-mu").value = p.mu;
+            document.getElementById("c-eps").value = p.eps;
+            document.getElementById("c-C").value = p.C;
+            document.querySelector('input[name="modo"][value="' + p.modo + '"]').checked = true;
+            calcular();
+        }
+
+        function log10(x) { return Math.log(x) / Math.LN10; }
+
+        function fHaaland(Re, rel) {
+            const arg = Math.pow(rel / 3.7, 1.11) + 6.9 / Re;
+            if (!(arg > 0)) return NaN;
+            return Math.pow(-1.8 * log10(arg), -2);
+        }
+
+        function fSwamee(Re, rel) {
+            const arg = rel / 3.7 + 5.74 / Math.pow(Re, 0.9);
+            if (!(arg > 0)) return NaN;
+            return 0.25 / Math.pow(log10(arg), 2);
+        }
+
+        function fColebrook(Re, rel) {
+            let f = rel > 0 ? fHaaland(Re, rel) : 0.02;
+            if (!Number.isFinite(f) || f <= 0) f = 0.02;
+            for (let i = 0; i < 40; i++) {
+                const term = (rel / 3.7) + 2.51 / (Re * Math.sqrt(f));
+                if (!(term > 0)) break;
+                const fn = 1 / Math.pow(-2 * log10(term), 2);
+                if (Math.abs(fn - f) / f < 1e-10) return fn;
+                f = fn;
+            }
+            return f;
+        }
+
+        function fmt(n, d) {
+            if (!Number.isFinite(n)) return "—";
+            const a = Math.abs(n);
+            if (a !== 0 && (a < 0.001 || a >= 1e6)) return n.toExponential(3);
+            return n.toFixed(d);
+        }
+
+        function esc(n) { return String(n); }
+
+        function calcular() {
+            const out = document.getElementById("calc-out");
+            const D = num("c-D");
+            const L = num("c-L");
+            const rho = num("c-rho");
+            const mu = num("c-mu");
+            const eps = num("c-eps");
+            const C = num("c-C");
+            let v = num("c-v");
+            let Qlmin = num("c-Q");
+            const errores = [];
+            if (!(D > 0)) errores.push("D debe ser mayor que cero.");
+            if (!(L > 0)) errores.push("L debe ser mayor que cero.");
+            if (!(rho > 0) || !(mu > 0)) errores.push("ρ y μ deben ser mayores que cero.");
+            if (!(eps >= 0)) errores.push("ε no puede ser negativa.");
+            const area = Math.PI * D * D / 4;
+            if (modo() === "q") {
+                if (!(Qlmin > 0)) errores.push("Escriba el caudal en L/min o cambie a velocidad.");
+                v = (Qlmin / 60000) / area;
+            } else if (!(v > 0)) {
+                errores.push("Escriba la velocidad o cambie a caudal.");
+            }
+            if (errores.length) {
+                out.innerHTML = '<div class="callout danger"><strong>Faltan datos</strong><p>' + errores.join(" ") + "</p></div>";
+                return;
+            }
+            const Q = v * area;
+            Qlmin = Q * 60000;
+            const Re = rho * v * D / mu;
+            const rel = eps / D;
+            const nu = mu / rho;
+            let regimen = "turbulento";
+            let badge = "turbulento";
+            if (Re < 2000) { regimen = "laminar"; badge = "laminar"; }
+            else if (Re <= 4000) { regimen = "transición"; badge = "transicion"; }
+
+            const gamma = rho * G;
+            let fUsar, metodo, aviso;
+            const fLam = 64 / Re;
+            const fH = fHaaland(Re, rel);
+            const fS = fSwamee(Re, rel);
+            const fC = fColebrook(Re, rel);
+
+            if (regimen === "laminar") {
+                fUsar = fLam;
+                metodo = "f = 64/Re. No envíe este caso al simulador de Haaland.";
+                aviso = '<div class="callout danger"><strong>Laminar: Haaland no aplica</strong><p>Use f = ' + fmt(fLam, 5) + ". Si el simulador de Haaland devuelve otro número, descártelo.</p></div>";
+            } else if (regimen === "transición") {
+                fUsar = NaN;
+                metodo = "Zona de transición. No hay f de diseño en este capítulo.";
+                aviso = '<div class="callout warn"><strong>Transición: no diseñe con el simulador</strong><p>Entre 2000 y 4000 ni 64/Re ni Haaland son confiables. Çengel llamaría laminar solo hasta 2300; de todos modos esta franja no se calcula con una sola fórmula.</p></div>';
+            } else {
+                fUsar = fH;
+                metodo = "Haaland, factor de Darcy. Compárelo con el simulador.";
+                const dH = 100 * (fH - fC) / fC;
+                const dS = 100 * (fS - fC) / fC;
+                aviso = '<div class="callout ok"><strong>Turbulento: puede usar Haaland</strong><p>Diferencia frente a Colebrook: Haaland ' + dH.toFixed(1) + " %, Swamee-Jain " + dS.toFixed(1) + " %. Si el simulador entrega cerca de " + fmt(fH / 4, 5) + ", es Fanning.</p></div>";
+            }
+
+            const hL = Number.isFinite(fUsar) ? fUsar * (L / D) * v * v / (2 * G) : NaN;
+            const dp = Number.isFinite(hL) ? gamma * hL / 1000 : NaN;
+            const pot = Number.isFinite(hL) ? gamma * Q * hL / 1000 : NaN;
+
+            let hw = "";
+            if (Number.isFinite(C) && C > 0) {
+                const Rh = D / 4;
+                const hHw = L * Math.pow(v / (0.849 * C * Math.pow(Rh, 0.63)), 1 / 0.54);
+                const alertas = [];
+                if (rho < 990 || rho > 1005) alertas.push("ρ no es la del agua: Hazen-Williams no aplica.");
+                if (D < 0.05 || D > 1.85) alertas.push("D está fuera del rango tradicional de 50 mm a 1.8 m.");
+                if (v >= 3) alertas.push("v está en el límite tradicional de 3 m/s o lo supera.");
+                if (Re <= 4000) alertas.push("El régimen no es turbulento.");
+                hw = '<div class="callout ' + (alertas.length ? "warn" : "info") + '"><strong>Hazen-Williams, si y solo si es agua</strong><p>Con C<sub>h</sub> = ' + fmt(C, 0) + " y la constante 0.849, h<sub>L</sub> ≈ " + fmt(hHw, 3) + " m. " + (alertas.join(" ") || "El caso cae en el rango tradicional; sigue siendo una estimación empírica, no el valor de Darcy.") + "</p></div>";
+            }
+
+            const relTxt = rel.toExponential(3);
+            let rugosidad = "";
+            if (rel > 0.05) {
+                rugosidad = '<div class="callout danger"><strong>ε/D = ' + rel.toExponential(3) + " es demasiado alto</strong><p>Revise unidades. Si la casilla pide relativa, no digite ε en metros. Si pide absoluta en metros, 0.0015 mm se escribe 1.5e-6, no 1.5 ni 0.0015.</p></div>";
+            }
+
+            const sim = regimen === "turbulento"
+                ? "Re = " + Re.toFixed(0) + "\neps/D = " + relTxt + "\nf = (-1.8 * log10( ((eps/D)/3.7)^1.11 + 6.9/Re ))^(-2)\nf = " + fH.toFixed(5)
+                : "No aplique Haaland. Re = " + Re.toFixed(1);
+
+            out.innerHTML =
+                aviso +
+                rugosidad +
+                '<p style="margin-top:12px"><span class="badge ' + badge + '">' + regimen.toUpperCase() + '</span></p>' +
+                '<div class="result-grid">' +
+                stat("Re", fmt(Re, 0)) +
+                stat("ε/D", rel.toExponential(3)) +
+                stat("ν (m²/s)", nu.toExponential(3)) +
+                stat("Q (L/min)", fmt(Qlmin, 2)) +
+                "</div>" +
+                '<p>' + metodo + "</p>" +
+                '<div class="table-wrap"><table><thead><tr><th>Método</th><th class="num">f</th><th class="num">h_L (m)</th><th>¿Se usa?</th></tr></thead><tbody>' +
+                fila("Laminar, 64/Re", fLam, fLam * (L / D) * v * v / (2 * G), usoDe("laminar", regimen)) +
+                fila("Haaland", fH, fH * (L / D) * v * v / (2 * G), usoDe("haaland", regimen)) +
+                fila("Swamee-Jain", fS, fS * (L / D) * v * v / (2 * G), usoDe("swamee", regimen)) +
+                fila("Colebrook-White", fC, fC * (L / D) * v * v / (2 * G), usoDe("colebrook", regimen)) +
+                "</tbody></table></div>" +
+                '<div class="result-grid">' +
+                stat("f que se usa", Number.isFinite(fUsar) ? fmt(fUsar, 5) : "—") +
+                stat("h_L (m de fluido)", fmt(hL, 3)) +
+                stat("Δp_f (kPa)", fmt(dp, 2)) +
+                stat("P para vencer solo h_L (kW)", fmt(pot, 3)) +
+                "</div>" +
+                hw +
+                '<div class="codebox"><p><span class="tag">Para el simulador</span><br>' + sim.split("\n").join("<br>") + "</p></div>";
+        }
+
+        function usoDe(metodo, regimen) {
+            if (regimen === "laminar") return metodo === "laminar" ? "Sí" : "No";
+            if (regimen === "transición") return "No: transición";
+            if (metodo === "haaland") return "Sí, simulador";
+            if (metodo === "colebrook") return "Referencia";
+            if (metodo === "swamee") return "Alternativa";
+            return "No";
+        }
+
+        function stat(label, value) {
+            return '<div class="stat"><span>' + label + "</span><b>" + value + "</b></div>";
+        }
+
+        function fila(nombre, f, h, uso) {
+            const marca = uso.indexOf("Sí") === 0 ? " · este" : "";
+            return "<tr><td>" + nombre + marca + '</td><td class="num">' + fmt(f, 5) + '</td><td class="num">' + fmt(h, 3) + "</td><td>" + uso + "</td></tr>";
+        }
+
+        const abierto = location.hash.replace("#", "");
+        if (sections.indexOf(abierto) !== -1) goTo(abierto);
+
+        document.getElementById("main-content").addEventListener("click", (e) => {
+            if (window.innerWidth <= 992 && !e.target.closest(".menu-toggle")) {
+                document.getElementById("sidebar").classList.remove("mobile-open");
+            }
+        });
     </script>
-</body>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a404a9d8da9f8c70',t:'MTc5MDI4MzA0Nw=='};var a=document.createElement('script');a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
 </html>
